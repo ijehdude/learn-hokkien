@@ -179,6 +179,10 @@ section > h2 + * { margin-top: 10px; }
 .items > .item:last-child { border-bottom: 0; }
 .item-body { flex: 1; min-width: 0; }
 .item-en { color: var(--ink-2); display: block; }
+.tw { display: flex; align-items: center; gap: 10px; margin-top: 8px; text-align: left; }
+.tw .hint { display: block; font-size: .85rem; }
+.tw .hokkien, .card .tw .hokkien { align-items: flex-start; font-size: .98rem; }
+.tw .han, .card .tw .han { font-size: 1.05rem; line-height: 1.3; }
 .state { flex: none; font-size: .84rem; color: var(--ink-2); }
 .state-known { color: var(--right); font-weight: 650; }
 .state-tricky { color: var(--wrong); }

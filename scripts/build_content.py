@@ -1,8 +1,24 @@
 #!/usr/bin/env python3
-"""Join content/curriculum.json with Taiwan's MOE Taiwanese dictionary.
+"""Join content/curriculum.json with its recordings.
 
-Every word and sentence is looked up in the dictionary. The spelling comes from
-there, and so does the recording. Anything that does not match stops the build.
+The lessons teach Singapore Hokkien. The recordings come from Taiwan's MOE
+Taiwanese dictionary, so each entry in the curriculum is one of these:
+
+  ["食", "tsia̍h", "to eat"]                      same in both, spelling checked, recorded
+  ["八", "peh", "eight", {"sg": ["八", "pueh"]}]  Singapore form, with the recorded
+                                                 Taiwanese form kept beside it
+  ["鐳", "lui", "money", "local"]                Singapore only, no recording
+  ["1653-2-1", "Have you eaten?"]                a recorded dictionary sentence
+  {"h": …, "t": …, "en": …, "tw": "2868-1-1"}    a Singapore sentence; "tw" is an
+                                                 optional recorded Taiwanese version
+
+On a word, {"alt": […]} lists other Singapore pronunciations and {"id": "…"} tells
+apart two words that sound the same. Dictionary lookups that do not match stop
+the build.
+
+Recordings by a Singapore speaker go in public/audio/sg/, named after the item
+(see content/to-record.csv, which this script writes). They are picked up on the
+next build, take priority over the dictionary, and are never deleted.
 
 Usage:
   curl -LO https://sutian.moe.edu.tw/media/senn/ods/kautian.ods
@@ -13,6 +29,7 @@ public/audio/ are not downloaded again.
 """
 import collections
 import concurrent.futures as cf
+import csv
 import html
 import http.client
 import json
@@ -28,6 +45,8 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "entries"
 AUDIO = ROOT / "public" / "audio"
+SG_AUDIO = AUDIO / "sg"
+SG_TYPES = {".mp3", ".m4a"}
 HOST = "sutian.moe.edu.tw"
 WORKERS = 6
 
@@ -38,6 +57,18 @@ OFFICE = "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}"
 
 def nfc(s):
     return unicodedata.normalize("NFC", s)
+
+
+MARKS = {"\u0301": "2", "\u0300": "3", "\u0302": "5", "\u0304": "7", "\u030d": "8", "\u030b": "9"}
+
+
+def slug(tl):
+    """File-safe id with tone numbers, so bué (buy) and buē (sell) stay apart."""
+    out = []
+    for syllable in re.findall(r"[^\W\d_]+", nfc(tl).lower()):
+        chars = unicodedata.normalize("NFD", syllable)
+        out.append(re.sub("[^a-z]", "", chars) + "".join(MARKS[c] for c in chars if c in MARKS))
+    return "-".join(out)
 
 
 def read_sheets(path, wanted):
@@ -135,39 +166,56 @@ def main():
     cur = json.loads((ROOT / "content" / "curriculum.json").read_text("utf-8"))
     errors, clips, need_page, proverb_pages = [], {}, {}, []
 
-    def word(entry):
-        hanji, tl, en, *flags = entry
-        if "local" in flags:
-            return {"id": f"x-{unicodedata.normalize('NFD', tl).encode('ascii', 'ignore').decode()}",
-                    "h": hanji, "t": nfc(tl), "en": en, "local": True}
+    def recorded(hanji, tl):
+        """The dictionary entry with this spelling as its main form, and its clip."""
         for r in by_hanji.get(hanji, []):
             forms = [nfc(re.sub("【.*?】", "", x)).strip() for x in re.split("[/、]", r[3])]
             if nfc(tl) == forms[0] and r[5]:
-                wid = f"w{r[0]}"
-                clips[wid] = f"/media/senn/mp3/imtong/subak/{int(r[0]) // 1000}/{r[0]}.mp3"
-                out = {"id": wid, "h": hanji, "t": forms[0], "en": en}
-                if forms[1:]:
-                    out["alt"] = forms[1:]
-                return out
+                clips[f"w{r[0]}"] = f"/media/senn/mp3/imtong/subak/{int(r[0]) // 1000}/{r[0]}.mp3"
+                return {"id": f"w{r[0]}", "h": hanji, "t": forms[0]}
         errors.append(f"word not found with a recording: {hanji} {tl}")
         return None
 
-    def sentence(key, en):
+    def word(entry):
+        hanji, tl, en, *rest = entry
+        extra = {k: v for x in rest if isinstance(x, dict) for k, v in x.items()}
+        if "local" in rest:
+            out = {"id": f"x-{slug(tl)}", "h": hanji, "t": nfc(tl)}
+        else:
+            out = recorded(hanji, tl)
+            if out and "sg" in extra:
+                sg_hanji, sg_tl = extra["sg"]
+                out = {"id": f"x-{slug(sg_tl)}", "h": sg_hanji, "t": nfc(sg_tl), "tw": out}
+        if out:
+            out["en"] = en
+            out["id"] = extra.get("id", out["id"])
+            if "alt" in extra:
+                out["alt"] = [nfc(x) for x in extra["alt"]]
+        return out
+
+    def example(key):
         r = examples.get(key)
         if not r:
             errors.append(f"sentence not found: {key}")
             return None
-        sid = f"s{key}"
-        need_page[sid] = (r[0], r[3])
-        return {"id": sid, "h": r[3], "t": nfc(r[4]).strip(), "en": en}
+        need_page[f"s{key}"] = (r[0], r[3])
+        return {"id": f"s{key}", "h": r[3], "t": nfc(r[4]).strip()}
+
+    def sentence(src, en):
+        if isinstance(src, str):
+            out = example(src)
+            return out and {**out, "en": en}
+        out = {"id": f"p-{slug(src['t'])}", "h": src["h"], "t": nfc(src["t"]), "en": en}
+        if "tw" in src and (tw := example(src["tw"])):
+            out["tw"] = tw
+        return out
 
     units = []
     for u in cur["units"]:
-        out = {k: u[k] for k in ("id", "level", "title", "hanji", "tips")}
-        if "region" in u:
-            out["region"] = u["region"]
+        out = {k: u[k] for k in ("id", "level", "title", "hanji", "tips", "taiwan") if k in u}
         out["words"] = [w for w in map(word, u["words"]) if w]
-        out["sentences"] = [s for s in (sentence(*x) for x in u["sentences"]) if s]
+        out["sentences"] = [s for s in (
+            sentence(x, x["en"]) if isinstance(x, dict) else sentence(*x) for x in u["sentences"]) if s]
         for pid, en, meaning in u.get("proverbs", []):
             r = by_id.get(str(pid))
             if not r or not r[5]:
@@ -182,7 +230,7 @@ def main():
     for d in cur["dialogues"]:
         lines = []
         for who, src, en, *cue in d["lines"]:
-            if isinstance(src, dict):
+            if isinstance(src, dict) and "open" in src:
                 line = {"id": f"o-{d['id']}-{len(lines)}", "h": src["open"][0],
                         "t": nfc(src["open"][1]), "en": en, "open": True}
             else:
@@ -197,8 +245,21 @@ def main():
     tones = [{**t, "words": [w for w in map(word, t["words"]) if w]} for t in cur["tones"]]
     sandhi = [{**s, "pair": [w for w in map(word, s["pair"]) if w]} for s in cur["sandhi"]]
     mnemonic = [w for w in map(word, cur["mnemonic"]) if w]
+
+    seen = {}
+    taught = [i for u in units for i in u["words"] + u["sentences"]]
+    lines = [x for d in dialogues for x in d["lines"] if not x.get("open")]
+    for i in taught + lines + [w for t in tones for w in t["words"]] + mnemonic:
+        first = seen.setdefault(i["id"], i)
+        if (first["h"], first["t"]) != (i["h"], i["t"]):
+            errors.append(f"two items share the id {i['id']}, so give one an \"id\": {first['h']}, {i['h']}")
     if errors:
         raise SystemExit("\n".join(errors))
+
+    SG_AUDIO.mkdir(exist_ok=True)
+    local = {p.stem: p.suffix[1:] for p in sorted(SG_AUDIO.iterdir()) if p.suffix in SG_TYPES}
+    if unknown := sorted(local.keys() - seen.keys()):
+        raise SystemExit("recordings that match no item: " + ", ".join(unknown))
 
     with cf.ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(entry_page, sorted({e for e, _ in need_page.values()} | set(proverb_pages))))
@@ -232,12 +293,21 @@ def main():
             stale.unlink()
 
     data = {"levels": cur["levels"], "units": units, "dialogues": dialogues,
-            "tones": tones, "sandhi": sandhi, "mnemonic": mnemonic}
+            "tones": tones, "sandhi": sandhi, "mnemonic": mnemonic, "local": local}
     out = ROOT / "src" / "data" / "content.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+    with (ROOT / "content" / "to-record.csv").open("w", encoding="utf-8", newline="") as f:
+        rows = csv.writer(f, lineterminator="\n")
+        rows.writerow(["file name", "characters", "romanisation", "English", "dictionary recording"])
+        for i in seen.values():
+            if i["id"] not in local:
+                rows.writerow([i["id"], i["h"], i["t"], i["en"], "none" if i["id"][0] in "xp" else "Taiwanese"])
+
     size = sum(p.stat().st_size for p in AUDIO.glob("*.mp3"))
-    print(f"{len(units)} units, {len(dialogues)} dialogues, {len(clips)} clips, {size / 1e6:.1f} MB")
+    print(f"{len(units)} units, {len(dialogues)} dialogues, {len(clips)} clips, {size / 1e6:.1f} MB, "
+          f"{len(local)} Singapore recordings")
 
 
 if __name__ == "__main__":

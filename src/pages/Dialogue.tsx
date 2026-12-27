@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Hokkien } from "../components/Hokkien";
 import { Icon } from "../components/Icon";
+import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
 import { Speak } from "../components/Speak";
 import { autoplay, play, stop, usePlaying } from "../lib/audio";
-import { type Line, dialogues, hasAudio } from "../lib/content";
+import { type Line, clipOf, dialogues, hasAudio } from "../lib/content";
 import { finishDialogue } from "../lib/store";
 import { useTitle } from "../lib/useTitle";
 
@@ -16,8 +17,8 @@ function Bubble({ line, roles, mine, active }: { line: Line; roles: string[]; mi
       <li className={`bubble${mine ? " is-mine" : ""}${active ? " is-active" : ""}`}>
         <span className="who">{roles[line.who]}</span>
         <div className="bubble-body">
-          {!line.open && <Play item={line} />}
-          <div><Hokkien item={line} /><p className="item-en">{line.en}</p></div>
+          {hasAudio(line) && <Play item={line} />}
+          <div><Hokkien item={line} /><p className="item-en">{line.en}</p><InTaiwan item={line} /></div>
         </div>
       </li>
     </>
@@ -41,7 +42,8 @@ export function Dialogue() {
   const myTurn = practising && line?.who === role;
 
   useEffect(() => {
-    if (practising && line && !myTurn && hasAudio(line)) autoplay(line.id);
+    const clip = line && clipOf(line);
+    if (practising && clip && !myTurn) autoplay(clip);
     if (practising) turn.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [practising, myTurn, line]);
 
@@ -51,8 +53,9 @@ export function Dialogue() {
     const mine = ++run.current;
     setRunning(true);
     for (const l of d!.lines) {
-      if (!hasAudio(l)) continue;
-      try { await play(l.id); } catch { break; }
+      const clip = clipOf(l);
+      if (!clip) continue;
+      try { await play(clip); } catch { break; }
       if (run.current !== mine) return;
       await new Promise((r) => setTimeout(r, 350));
       if (run.current !== mine) return;
@@ -86,13 +89,14 @@ export function Dialogue() {
         <>
           <div className="row">
             <button type="button" className="btn btn-quiet" onClick={running ? halt : playAll}>
-              <Icon name={running ? "stop" : "sound"} />{running ? "Stop" : "Play the conversation"}
+              <Icon name={running ? "stop" : "sound"} />{running ? "Stop" : "Play the recorded lines"}
             </button>
           </div>
-          <ol className="chat">{d.lines.map((l) => <Bubble key={l.id} line={l} roles={d.roles} mine={l.who === 1} active={playing === l.id} />)}</ol>
+          <p className="hint">Lines marked “In Taiwan” play how a Taiwanese speaker would put it. Lines with no play button haven't been recorded yet.</p>
+          <ol className="chat">{d.lines.map((l) => <Bubble key={l.id} line={l} roles={d.roles} mine={l.who === 1} active={playing !== null && playing === clipOf(l)} />)}</ol>
           <section className="take">
             <h2>Your turn: take a part</h2>
-            <p>The app plays the other side. Your lines show in English until you reveal them.</p>
+            <p>The app takes the other side and plays it where there's a recording. Your lines show in English until you reveal them.</p>
             <div className="row">{d.roles.map((r, i) => <button key={r} type="button" className="btn" onClick={() => take(i)}>Play {r}</button>)}</div>
           </section>
         </>
@@ -100,7 +104,7 @@ export function Dialogue() {
 
       {practising && (
         <>
-          <ol className="chat">{d.lines.slice(0, line && !myTurn ? at + 1 : at).map((l) => <Bubble key={l.id} line={l} roles={d.roles} mine={l.who === role} active={playing === l.id} />)}</ol>
+          <ol className="chat">{d.lines.slice(0, line && !myTurn ? at + 1 : at).map((l) => <Bubble key={l.id} line={l} roles={d.roles} mine={l.who === role} active={playing !== null && playing === clipOf(l)} />)}</ol>
           <div ref={turn} className="turn">
             {!line && (
               <section className="take">
@@ -121,7 +125,7 @@ export function Dialogue() {
                 <p className="card-en card-en-big">{line.en}</p>
                 {shown || line.open
                   ? <div className="prompt-answer"><Hokkien item={line} /></div>
-                  : <button type="button" className="link" onClick={() => { setShown(true); autoplay(line.id); }}>Show me the Hokkien</button>}
+                  : <button type="button" className="link" onClick={() => { setShown(true); if (hasAudio(line)) autoplay(line.id); }}>Show me the Hokkien</button>}
                 {line.open && <p className="hint">Fill in the blank with your own answer. There's no recording for this one.</p>}
                 <Speak key={line.id} item={line} hideNative={!shown && !line.open} />
                 <button type="button" className="btn btn-wide" onClick={next}>{at + 1 === d.lines.length ? "Finish" : "I've said it"}</button>

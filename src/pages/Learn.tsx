@@ -2,21 +2,22 @@ import { Link } from "react-router-dom";
 import { Hokkien } from "../components/Hokkien";
 import { Play } from "../components/Play";
 import { type Unit, cardsOf, itemById, levels, units } from "../lib/content";
-import { type Card, isDue } from "../lib/srs";
+import { dueItems } from "../lib/session";
+import type { Card } from "../lib/srs";
 import { liveStreak, useStore } from "../lib/store";
 import { useTitle } from "../lib/useTitle";
 
 export const learnedIn = (u: Unit, cards: Record<string, Card>) =>
   cardsOf(u).filter((w) => (cards[w.id]?.box ?? 0) >= 1).length;
 
-const DAILY = ["s1653-2-1", "s14362-1-1", "s2607-5-1", "s6421-1-1", "s4729-1-1", "s6855-1-1", "s2439-12-1", "w27161", "w27073", "w26865"];
+export const DAILY = ["s1653-2-1", "s4729-1-1", "s2439-12-1", "s9094-1-1", "w27161", "w27073", "w26865"];
 
 export function Learn() {
   useTitle();
   const { cards, streak, lastUnit } = useStore((s) => s);
   const now = new Date();
   const days = liveStreak(streak, now);
-  const due = Object.values(cards).filter((c) => isDue(c, now.getTime())).length;
+  const due = dueItems(cards, now.getTime()).length;
   const started = Object.keys(cards).length > 0;
   // Carry on from the last lesson opened, then look for the next unfinished one after it.
   const from = Math.max(0, units.findIndex((u) => u.id === lastUnit));
@@ -38,7 +39,7 @@ export function Learn() {
       </section>
 
       {!started && (
-        <p className="lead">Every recording is a native speaker. Start at the top, or jump to whichever level suits you. Nothing is locked.</p>
+        <p className="lead">Learn the Hokkien people speak in Singapore. The recordings are native speakers from Taiwan, so the app points out where they differ. Start anywhere: nothing is locked.</p>
       )}
       <nav className="levels" aria-label="Levels">
         {levels.map((l) => <a key={l.id} href={`#level-${l.id}`}>{l.name}</a>)}

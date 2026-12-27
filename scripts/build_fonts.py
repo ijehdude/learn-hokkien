@@ -22,7 +22,7 @@ for p in [*ROOT.glob("src/**/*.ts*"), ROOT / "index.html"]:
 han = {ord(c) for c in used if unicodedata.name(c, "").startswith("CJK UNIFIED")} | set(map(ord, "，。？！、：；「」＿"))
 latin = {*range(0x20, 0x7F), *range(0xA0, 0x180), *range(0x300, 0x30E), 0x1E3E, 0x1E3F, 0x2013, 0x2014, 0x2018, 0x2019,
          0x201C, 0x201D, 0x2026, 0x2192, 0x207F, 0xFF3F}
-latin |= {ord(c) for c in unicodedata.normalize("NFC", "".join(used)) if 0x1E00 <= ord(c) < 0x1F00}
+latin |= {ord(c) for c in unicodedata.normalize("NFC", "".join(used)) if 0x180 <= ord(c) < 0x2000}
 
 
 def make(src, dst, codepoints):

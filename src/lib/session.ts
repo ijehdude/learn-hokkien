@@ -1,5 +1,5 @@
-import { type Item, type Unit, cardsOf, hasAudio, units } from "./content";
-import type { Card } from "./srs";
+import { type Item, type Unit, cardsOf, hasAudio, itemById, units } from "./content";
+import { type Card, isDue } from "./srs";
 
 export type Exercise =
   | { kind: "meet"; item: Item }
@@ -38,6 +38,11 @@ export function optionsFor(item: Item, unit: Unit, rnd = Math.random, playable =
   }
   return shuffle(picked, rnd);
 }
+
+/** Cards ready for review, longest overdue first. Skips cards for items no longer in the lessons. */
+export const dueItems = (cards: Record<string, Card>, now = Date.now()): Item[] =>
+  Object.entries(cards).filter(([id, c]) => itemById.has(id) && isDue(c, now))
+    .sort((a, b) => a[1].due - b[1].due).map(([id]) => itemById.get(id)!);
 
 const NEW_PER_SESSION = 5;
 

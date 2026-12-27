@@ -48,7 +48,7 @@ export function Tones() {
 
       <section>
         <h2>Tones change in company</h2>
-        <p><Rich text="Say a word alone and it keeps its own tone. Put another syllable after it and it shifts. Only the last syllable of a group stays put. Romanisation always shows the original tone, but the lines in this app show what you actually say." /></p>
+        <p><Rich text="Say a word alone and it keeps its own tone. Put another syllable after it and it shifts. Only the last syllable of a group stays put. Romanisation always shows the original tone, but the lines in this app show what people say in Singapore. Taiwan changes tones 2 and 5 differently, and the recordings are Taiwanese." /></p>
         <div className="scroll">
           <table className="sandhi">
             <thead><tr><th scope="col">Shift</th><th scope="col">On its own</th><th scope="col">With company</th></tr></thead>

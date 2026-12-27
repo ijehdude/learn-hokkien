@@ -1,50 +1,112 @@
 {
   "levels": [
-    { "id": 1, "name": "Beginner", "blurb": "Greet people, count, and talk about family and food." },
-    { "id": 2, "name": "Elementary", "blurb": "Order a meal, shop, get around and make plans." },
-    { "id": 3, "name": "Intermediate", "blurb": "Weather, health, feelings, work, and saying no properly." },
-    { "id": 4, "name": "Advanced", "blurb": "Give opinions, and speak in proverbs like a grandparent." }
+    {"id": 1, "name": "Beginner", "blurb": "Greet people, count, order a kopi, and use the Hokkien you already know."},
+    {"id": 2, "name": "Elementary", "blurb": "Shop, eat out, get around and make plans."},
+    {"id": 3, "name": "Intermediate", "blurb": "Weather, health, feelings, work, and saying no properly."},
+    {"id": 4, "name": "Advanced", "blurb": "Give opinions, and speak in proverbs like a grandparent."}
   ],
   "units": [
     {
-      "id": "greetings", "level": 1, "title": "Greetings and manners", "hanji": "食飽未",
+      "id": "greetings",
+      "level": 1,
+      "title": "Greetings and manners",
+      "hanji": "食飽未",
+      "taiwan": "`To-siā` is the usual thank you, and `--ah` does the job of `liáu`: `Guá tsia̍h-pá--ah`.",
+      "tips": [
+        {
+          "title": "Ask about dinner, not about their day",
+          "body": "`Lí tsia̍h-pá--buē?` (chiak pa buay) is the everyday hello. Nobody needs a report on your lunch: answer `Tsia̍h-pá liáu` and carry on."
+        },
+        {
+          "title": "liáu means it's done",
+          "body": "This is the \"liao\" in Singlish. Put it at the end to say something has happened or changed. `--buē` at the end asks \"or not yet?\"."
+        }
+      ],
       "words": [
         ["食飽", "tsia̍h-pá", "to have eaten, be full"],
         ["𠢕早", "gâu-tsá", "good morning"],
+        ["感謝", "kám-siā", "thank you"],
         ["多謝", "to-siā", "thank you"],
-        ["歹勢", "pháinn-sè", "sorry, excuse me"],
-        ["失禮", "sit-lé", "I apologise"],
+        ["歹勢", "pháinn-sè", "sorry, embarrassed (paiseh)", {"alt": ["phái-sè"]}],
         ["請", "tshiánn", "please; to invite"],
         ["請問", "tshiánn-mn̄g", "may I ask"],
         ["拜託", "pài-thok", "please, I beg you"],
         ["恭喜", "kiong-hí", "congratulations"],
-        ["順行", "sūn-kiânn", "take care, safe walk home"],
-        ["再會", "tsài-huē", "goodbye"],
-        ["好", "hó", "good; OK"]
+        ["好", "hó", "good; OK"],
+        ["慢慢行", "bān-bān-kiânn", "take care on your way", "local"],
+        ["再會", "tsài-huē", "goodbye"]
       ],
       "sentences": [
         ["1653-2-1", "Have you eaten?"],
-        ["3336-1-1", "I've eaten. I'm full."],
-        ["2415-1-1", "Thank you!"],
-        ["1383-3-1", "Sorry to have made extra work for you."],
-        ["14362-1-1", "Safe home, and come again when you're free!"]
-      ],
-      "tips": [
-        { "title": "Ask about dinner, not about their day", "body": "`Lí tsia̍h-pá--buē?` is the everyday hello. Nobody needs a report on your lunch: answer `Guá tsia̍h-pá--ah` and carry on." },
-        { "title": "The question is at the end", "body": "`--buē` means \"or not yet?\". Put it after a verb to ask whether something has happened." }
-      ],
-      "region": "In Singapore and Malaysia, thank you is usually `kám-siā`."
+        {"h": "食飽了。", "t": "Tsia̍h-pá liáu.", "en": "Yes, I've eaten.", "tw": "3336-1-1"},
+        {"h": "感謝你。", "t": "Kám-siā--lí.", "en": "Thank you.", "tw": "2415-1-1"},
+        ["1383-3-1", "Sorry to put you to trouble."],
+        {"h": "無要緊。", "t": "Bô iàu-kín.", "en": "Never mind, it's fine."}
+      ]
     },
     {
-      "id": "people", "level": 1, "title": "You, me and names", "hanji": "你我",
+      "id": "singlish",
+      "level": 1,
+      "title": "Hokkien you already know",
+      "hanji": "驚輸",
+      "taiwan": "Most of these work in Taiwan too, but not the Malay ones, and nobody there will know `tok-kong`.",
+      "tips": [
+        {
+          "title": "Singlish is your head start",
+          "body": "Kiasu, paiseh, sian and jialat are all Hokkien. You have the vocabulary already. What Singlish drops is the tones, so listen to those and copy the lines."
+        },
+        {
+          "title": "Borrowed from the neighbours",
+          "body": "`buē-tá-hān` is half Hokkien, half Malay: `buē` (cannot) plus tahan (endure). Singapore Hokkien is full of these."
+        }
+      ],
       "words": [
-        ["我", "guá", "I, me"],
-        ["你", "lí", "you"],
+        ["驚輸", "kiann-su", "afraid to lose out (kiasu)", "local"],
+        ["家婆", "ke-pô", "busybody (kaypoh)"],
+        ["𤺪", "siān", "weary, fed up (sian)"],
+        ["無聊", "bô-liâu", "pointless, silly (boh liao)"],
+        ["戇", "gōng", "foolish (gong)"],
+        ["痟", "siáu", "crazy (siao)"],
+        ["食力", "tsia̍h-la̍t", "in trouble, exhausting (jialat)"],
+        ["深", "tshim", "deep; hard to follow (cheem)"],
+        ["閃", "siám", "to dodge, get out of the way (siam)"],
+        ["袂打限", "buē-tá-hān", "can't stand it (buay tahan)", "local"],
+        ["無便", "bô-piàn", "no choice, can't be helped (bo pian)", "local"],
+        ["督公", "tok-kong", "superb (tok kong)", "local"],
+        ["紅包", "âng-pau", "red packet (ang pow)"],
+        ["紅毛", "âng-môo", "Westerner (ang moh)", "local"]
+      ],
+      "sentences": [
+        {"h": "真食力！", "t": "Tsin tsia̍h-la̍t!", "en": "What a disaster!"},
+        {"h": "莫遐家婆啦！", "t": "Mài hiah ke-pô--lah!", "en": "Don't be such a busybody!"},
+        {"h": "我𤺪了。", "t": "Guá siān liáu.", "en": "I'm fed up."},
+        {"h": "無便啦。", "t": "Bô-piàn--lah.", "en": "It can't be helped."}
+      ]
+    },
+    {
+      "id": "people",
+      "level": 1,
+      "title": "You, me and names",
+      "hanji": "你我",
+      "taiwan": "Taiwan has single words for these: `guán` for \"we\", `lín` for \"you\" and `in` for \"they\".",
+      "tips": [
+        {
+          "title": "Written guá, said uá",
+          "body": "Most Singaporeans drop the g and say `uá`. You'll hear `lí`, `lír` and `lú` for \"you\", depending on where the speaker's family came from. All of them are right."
+        },
+        {
+          "title": "Add lâng for more than one",
+          "body": "`guá-lâng` is \"we\", `i-lâng` is \"they\". Use `lán` when you mean the person you're talking to as well."
+        }
+      ],
+      "words": [
+        ["我", "guá", "I, me", {"alt": ["uá"]}],
+        ["你", "lí", "you", {"alt": ["lír", "lú"]}],
         ["伊", "i", "he, she, they (one person)"],
-        ["阮", "guán", "we (not you); my"],
+        ["我人", "guá-lâng", "we (not you)", "local"],
         ["咱", "lán", "we (including you)"],
-        ["恁", "lín", "you (several); your"],
-        ["𪜶", "in", "they; their"],
+        ["恁人", "lín-lâng", "you (several)", "local"],
+        ["伊人", "i-lâng", "they", "local"],
         ["人", "lâng", "person"],
         ["名", "miâ", "name"],
         ["姓", "sènn", "surname; to be surnamed"],
@@ -52,30 +114,38 @@
         ["朋友", "pîng-iú", "friend"]
       ],
       "sentences": [
-        ["4776-3-1", "May I ask your surname?"],
-        ["1402-5-1", "What's your name?"],
+        {"h": "你叫甚物名？", "t": "Lí kiò sím-mih miâ?", "en": "What's your name?", "tw": "1402-5-1"},
         ["2047-1-1", "Who is that?"],
         ["4997-1-1", "I'm a student."],
-        ["1446-1-1", "I was born in Taiwan."],
-        ["3639-1-1", "Pleased to meet you. I look forward to learning from you."]
-      ],
-      "tips": [
-        { "title": "Two kinds of \"we\"", "body": "`lán` includes the person you're talking to. `guán` leaves them out. Say `lán` when you mean \"let's\"." },
-        { "title": "Family takes the plural", "body": "\"My little sister\" is `guán sió-muē`, literally \"our little sister\". The same goes for `lín` (your) and `in` (their)." }
-      ],
-      "region": "In Penang and northern Malaysia \"you\" is `lú`. Across Malaysia and Singapore, plurals are often built with `lâng`: `guá-lâng`, `i-lâng`."
+        {"h": "我是新加坡人。", "t": "Guá sī Sin-ka-pho-lâng.", "en": "I'm Singaporean."},
+        {"h": "伊是我的朋友。", "t": "I sī guá ê pîng-iú.", "en": "That's my friend."}
+      ]
     },
     {
-      "id": "numbers", "level": 1, "title": "Numbers", "hanji": "一二三",
+      "id": "numbers",
+      "level": 1,
+      "title": "Numbers",
+      "hanji": "一二三",
+      "taiwan": "Eight is `peh` in most of Taiwan, and phone numbers use a separate set of formal readings.",
+      "tips": [
+        {
+          "title": "One and two come in pairs",
+          "body": "Count things with `tsi̍t` and `nn̄g`. Inside bigger numbers use `it` and `jī`: eleven is `tsa̍p-it`, twelve is `tsa̍p-jī`."
+        },
+        {
+          "title": "Phone numbers are easy here",
+          "body": "Singapore reads them out with everyday numbers. 9844 is `káu pueh sì sì`."
+        }
+      ],
       "words": [
         ["一", "tsi̍t", "one"],
         ["兩", "nn̄g", "two (of something)"],
         ["三", "sann", "three"],
-        ["四", "sì", "four"],
+        ["四", "sì", "four", {"alt": ["sìr"]}],
         ["五", "gōo", "five"],
         ["六", "la̍k", "six"],
         ["七", "tshit", "seven"],
-        ["八", "peh", "eight"],
+        ["八", "peh", "eight", {"sg": ["八", "pueh"]}],
         ["九", "káu", "nine"],
         ["十", "tsa̍p", "ten"],
         ["百", "pah", "hundred"],
@@ -86,21 +156,31 @@
       "sentences": [
         ["2585-1-1", "one hundred dollars"],
         ["1382-1-1", "These add up to a hundred dollars altogether."],
-        ["320-1-1", "How old is your little brother this year?"],
-        ["188-1-1", "My eldest brother is three years older than me."],
-        ["8688-4-1", "What's your phone number?"]
-      ],
-      "tips": [
-        { "title": "One and two come in pairs", "body": "Count things with `tsi̍t` and `nn̄g`. Inside bigger numbers, dates and phone numbers use `it` and `jī`: eleven is `tsa̍p-it`, twelve is `tsa̍p-jī`." },
-        { "title": "Numbers need a counter", "body": "`ê` works for most things: `sann ê lâng` is three people. Money is counted in `khoo`." }
+        {"h": "兩箍半。", "t": "Nn̄g khoo puànn.", "en": "Two dollars fifty."},
+        {"h": "你今年幾歲？", "t": "Lí kin-nî kuí huè?", "en": "How old are you this year?", "tw": "320-1-1"},
+        {"h": "你的電話幾號？", "t": "Lí ê tiān-uē kuí hō?", "en": "What's your phone number?", "tw": "8688-4-1"}
       ]
     },
     {
-      "id": "family", "level": 1, "title": "Family", "hanji": "一家人",
+      "id": "family",
+      "level": 1,
+      "title": "Family",
+      "hanji": "一家人",
+      "taiwan": "Child is `gín-á`, and dad is `a-pah`.",
+      "tips": [
+        {
+          "title": "a- makes it family",
+          "body": "`a-` in front of a relation or a name makes it warm and familiar: `a-kong`, `a-má`, or a friend called `A-bîng`."
+        },
+        {
+          "title": "Older or younger always matters",
+          "body": "There's no plain word for \"brother\". You pick `a-hiann` or `sió-tī` every time."
+        }
+      ],
       "words": [
         ["阿公", "a-kong", "grandfather"],
         ["阿媽", "a-má", "grandmother"],
-        ["阿爸", "a-pah", "dad"],
+        ["阿爸", "a-pah", "dad", {"sg": ["阿爸", "a-pâ"]}],
         ["阿母", "a-bú", "mum"],
         ["爸母", "pē-bú", "parents"],
         ["阿兄", "a-hiann", "older brother"],
@@ -109,24 +189,29 @@
         ["小妹", "sió-muē", "younger sister"],
         ["翁", "ang", "husband"],
         ["某", "bóo", "wife"],
-        ["囡仔", "gín-á", "child"]
+        ["囡仔", "gín-á", "child", {"sg": ["囡仔", "gín-ná"]}]
       ],
       "sentences": [
         ["353-1-1", "She's my little sister."],
         ["4770-5-1", "What about your little brother?"],
-        ["3456-1-1", "My grandpa's favourite food is dried tofu."],
-        ["1118-1-1", "This is my mum's signature dish."],
-        ["2142-1-1", "Their child is really cute."],
+        {"h": "你有幾个囡仔？", "t": "Lí ū kuí ê gín-ná?", "en": "How many children do you have?"},
+        {"h": "我的阿公講福建話。", "t": "Guá ê a-kong kóng Hok-kiàn-uē.", "en": "My grandpa speaks Hokkien."},
         ["3114-1-1", "We should be good to our parents."]
-      ],
-      "tips": [
-        { "title": "a- makes it family", "body": "`a-` in front of a relation or a name makes it warm and familiar: `a-kong`, `a-má`, or a friend called `A-bîng`." },
-        { "title": "Older or younger always matters", "body": "There's no plain word for \"brother\". You pick `a-hiann` or `sió-tī` every time." }
-      ],
-      "region": "Child is `gín-á` in Taiwan and usually `gín-ná` in Singapore and Malaysia."
+      ]
     },
     {
-      "id": "food", "level": 1, "title": "Food and drink", "hanji": "食飯",
+      "id": "food",
+      "level": 1,
+      "title": "Food and drink",
+      "hanji": "食飯",
+      "taiwan": "Taiwan asks `Lí beh tsia̍h--bô?` instead. There, `ài` means \"love\" or \"must\". Coffee is `ka-pi`.",
+      "tips": [
+        {
+          "title": "Want or not?",
+          "body": "Wrap what you're offering in `ài … mài`: `Ài tsia̍h mài?` is \"want to eat or not?\". Answer `ài` (yes) or `mài` (no)."
+        },
+        {"title": "English borrowed this word", "body": "The Hokkien word `tê` left from Amoy on Dutch ships and became \"tea\"."}
+      ],
       "words": [
         ["食", "tsia̍h", "to eat"],
         ["啉", "lim", "to drink"],
@@ -135,137 +220,173 @@
         ["麵", "mī", "noodles"],
         ["菜", "tshài", "vegetables; a dish"],
         ["肉", "bah", "meat"],
-        ["魚", "hî", "fish"],
+        ["魚", "hî", "fish", {"alt": ["hîr"]}],
         ["卵", "nn̄g", "egg"],
-        ["果子", "kué-tsí", "fruit"],
+        ["果子", "kué-tsí", "fruit", {"alt": ["ké-tsí"]}],
         ["水", "tsuí", "water"],
         ["茶", "tê", "tea"],
-        ["咖啡", "ka-pi", "coffee"]
+        ["咖啡", "ka-pi", "coffee", {"sg": ["咖啡", "ko-pi"]}],
+        ["羅的", "lo-ti", "bread (roti)", "local"]
       ],
       "sentences": [
+        {"h": "愛食飯莫？", "t": "Ài tsia̍h-pn̄g mài?", "en": "Do you want to eat?"},
         ["5062-1-1", "I'm hungry."],
         ["1653-1-1", "I haven't eaten yet."],
         ["2549-1-1", "Did you have breakfast?"],
-        ["4770-5-2", "I'm having fried rice. You?"],
         ["3529-3-1", "A bowl of noodles, please."],
         ["3688-1-3", "This one tastes good."],
-        ["3236-1-1", "Would you like coffee or tea?"]
-      ],
-      "tips": [
-        { "title": "Turn a question back with leh", "body": "`Lí--leh?` means \"and you?\". It works after any statement about yourself." },
-        { "title": "English borrowed this word", "body": "The Hokkien word `tê` left from Amoy on Dutch ships and became \"tea\"." }
-      ],
-      "region": "Coffee is `ka-pi` in Taiwan and `ko-pi` in Singapore and Malaysia. Bread is `lo-ti` there, from Malay roti."
+        {"h": "愛啉咖啡抑是茶？", "t": "Ài lim ko-pi ia̍h-sī tê?", "en": "Do you want coffee or tea?", "tw": "3236-1-1"}
+      ]
     },
     {
-      "id": "eating-out", "level": 2, "title": "Eating out", "hanji": "叫菜",
+      "id": "eating-out",
+      "level": 2,
+      "title": "At the kopitiam",
+      "hanji": "咖啡店",
+      "taiwan": "A `ka-pi-tiàm` in Taiwan is a café, not a place for noodles.",
+      "tips": [
+        {
+          "title": "Order like a regular",
+          "body": "`ko-pi` comes with condensed milk. `ko-pi-oo` is black with sugar. Add kosong (Malay for zero) for no sugar, and `ping` for iced."
+        },
+        {
+          "title": "Call the owner thâu-ke",
+          "body": "This is the word English spells \"towkay\". For a woman running the stall, say `thâu-ke-niû`."
+        }
+      ],
       "words": [
-        ["餐廳", "tshan-thiann", "restaurant"],
+        ["咖啡店", "ko-pi-tiàm", "coffee shop", "local"],
         ["頭家", "thâu-ke", "boss, shopkeeper"],
-        ["叫菜", "kiò-tshài", "to order food"],
-        ["點心", "tiám-sim", "snack, light meal"],
+        ["咖啡烏", "ko-pi-oo", "black coffee with sugar", "local"],
+        ["打包", "tá-pau", "takeaway, to pack up", "local"],
+        ["粿條", "kué-tiâu", "flat rice noodles (kway teow)", "local"],
+        ["肉骨茶", "bah-kut-tê", "pork rib soup", "local"],
         ["湯", "thng", "soup"],
         ["碗", "uánn", "bowl"],
-        ["箸", "tī", "chopsticks"],
+        ["箸", "tī", "chopsticks", {"alt": ["tīr"]}],
         ["鹹", "kiâm", "salty"],
         ["甜", "tinn", "sweet"],
-        ["酸", "sng", "sour"],
-        ["苦", "khóo", "bitter"],
         ["薟", "hiam", "spicy"],
         ["燒", "sio", "hot (to touch or eat)"],
-        ["冷", "líng", "cold"]
+        ["冰", "ping", "ice; iced"]
       ],
       "sentences": [
+        {"h": "頭家，一杯咖啡烏。", "t": "Thâu-ke, tsi̍t pue ko-pi-oo.", "en": "Boss, one black coffee."},
+        {"h": "佇遮食抑是打包？", "t": "Tī tsia tsia̍h ia̍h-sī tá-pau?", "en": "Eating here or taking away?"},
+        {"h": "莫傷薟。", "t": "Mài siunn hiam.", "en": "Not too spicy."},
         ["1557-1-1", "You order first, I'll be right there!"],
-        ["417-1-1", "Come on, everyone to the table!"],
         ["2439-12-3", "Is the food salty enough?"],
         ["5643-3-1", "Come on, eat up, don't be polite."],
-        ["9094-1-1", "Eat while it's hot. It's no good once it's cold."],
-        ["6905-1-1", "Let's drink to that, you and me!"]
-      ],
-      "tips": [
-        { "title": "Call the owner thâu-ke", "body": "`Thâu-ke!` gets attention at a stall or shop. For a woman running the place, say `thâu-ke-niû`." },
-        { "title": "ū … bô? wraps a question", "body": "`Tshài ū kiâm--bô?` is literally \"food have salty, or not?\". Put what you're checking in the middle." }
-      ],
-      "region": "Takeaway is `tá-pau` in Singapore and Malaysia, and you'd be ordering it at a `ko-pi-tiàm`."
+        ["9094-1-1", "Eat while it's hot. It's no good once it's cold."]
+      ]
     },
     {
-      "id": "time", "level": 2, "title": "Days and time", "hanji": "今仔日",
+      "id": "time",
+      "level": 2,
+      "title": "Days and time",
+      "hanji": "今仔日",
+      "taiwan": "Singapore squeezes these words. In Taiwan they keep all their syllables: `kin-á-ji̍t` (today), `bîn-á-tsài` (tomorrow). \"Now\" is `tsit-má`.",
+      "tips": [
+        {
+          "title": "Verbs never change",
+          "body": "There are no tenses. Say when it happens near the start, and the verb stays as it is."
+        },
+        {
+          "title": "beh points forward",
+          "body": "`beh` means \"want to\" or \"going to\": `Guá beh khì` is \"I'm going\". `teh` marks something happening right now."
+        }
+      ],
       "words": [
-        ["這馬", "tsit-má", "now"],
-        ["今仔日", "kin-á-ji̍t", "today"],
-        ["明仔載", "bîn-á-tsài", "tomorrow"],
-        ["昨昏", "tsa-hng", "yesterday"],
+        ["這陣", "tsit-tsūn", "now"],
+        ["今仔日", "kin-á-ji̍t", "today", {"sg": ["今仔日", "kiann-ji̍t"]}],
+        ["明仔載", "bîn-á-tsài", "tomorrow", {"sg": ["明仔載", "miâ-tsài"]}],
+        ["昨昏", "tsa-hng", "yesterday", {"sg": ["昨日", "tsa̍h-ji̍t"]}],
         ["早起", "tsá-khí", "morning"],
         ["中晝", "tiong-tàu", "midday"],
         ["下晡", "ē-poo", "afternoon"],
         ["暗時", "àm-sî", "night"],
         ["點", "tiám", "o'clock"],
         ["禮拜", "lé-pài", "week"],
-        ["月", "gue̍h", "month; moon"],
+        ["月", "gue̍h", "month; moon", {"alt": ["ge̍h"]}],
         ["年", "nî", "year"],
         ["時間", "sî-kan", "time"]
       ],
       "sentences": [
-        ["1655-5-1", "five o'clock sharp"],
+        {"h": "這陣幾點？", "t": "Tsit-tsūn kuí tiám?", "en": "What time is it now?"},
+        {"h": "小等一下。", "t": "Sió tán--tsi̍t-ē.", "en": "Wait a moment."},
         ["1490-1-1", "What time are you going out?"],
-        ["3629-2-1", "What time will we get there?"],
-        ["629-1-1", "Today is my birthday."],
-        ["3843-1-1", "When are you coming to hang out?"],
-        ["364-2-1", "I'm going to see a film tonight."]
-      ],
-      "tips": [
-        { "title": "Verbs never change", "body": "There are no tenses. Say when it happens near the start, and the verb stays as it is." },
-        { "title": "beh points forward", "body": "`beh` means \"want to\" or \"going to\": `Guá beh khì` is \"I'm going\". `teh` marks something happening right now." }
-      ],
-      "region": "\"Now\" is often `tsit-tsūn` in Singapore, and `tann` in Penang."
+        {"h": "你明仔載有閒無？", "t": "Lí miâ-tsài ū-îng--bô?", "en": "Are you free tomorrow?"},
+        {"h": "我暗時無閒。", "t": "Guá àm-sî bô-îng.", "en": "I'm busy at night."}
+      ]
     },
     {
-      "id": "shopping", "level": 2, "title": "Shopping and money", "hanji": "偌濟錢",
+      "id": "shopping",
+      "level": 2,
+      "title": "Shopping and money",
+      "hanji": "幾鐳",
+      "taiwan": "Money is `tsînn`, cheap is `sio̍k`, and \"how much\" is `guā-tsē tsînn`. Buy and sell are `bé` and `bē`.",
+      "tips": [
+        {
+          "title": "Buy and sell differ only in tone",
+          "body": "`bué` falls from high: buy. `buē` stays low and level: sell. Mixing them up at a stall gets interesting."
+        },
+        {
+          "title": "Dollars are khoo",
+          "body": "`Gōo khoo` is five dollars. After a dollar amount, a single digit means tens of cents: `tsi̍t khoo jī` is $1.20."
+        }
+      ],
       "words": [
-        ["買", "bé", "to buy"],
-        ["賣", "bē", "to sell"],
-        ["偌濟", "guā-tsē", "how much, how many"],
-        ["錢", "tsînn", "money"],
+        ["買", "bé", "to buy", {"sg": ["買", "bué"]}],
+        ["賣", "bē", "to sell", {"sg": ["賣", "buē"]}],
+        ["鐳", "lui", "money", "local"],
+        ["幾鐳", "kuí-lui", "how much (money)", "local"],
         ["箍", "khoo", "dollar"],
         ["貴", "kuì", "expensive"],
-        ["俗", "sio̍k", "cheap"],
-        ["市場", "tshī-tiûnn", "market"],
-        ["夜市", "iā-tshī", "night market"],
+        ["偏", "phinn", "cheap", "local"],
+        ["巴剎", "pa-sat", "market (Malay pasar)", "local"],
         ["店", "tiàm", "shop"],
         ["衫", "sann", "clothes, top"],
-        ["鞋", "ê", "shoes"],
+        ["鞋", "ê", "shoes", {"sg": ["鞋", "uê"]}],
         ["大", "tuā", "big"],
-        ["細", "sè", "small"]
+        ["細", "sè", "small", {"sg": ["細", "suè"]}]
       ],
       "sentences": [
-        ["6998-1-1", "Boss, how much is a catty of bananas?"],
-        ["6910-1-1", "How much is this book?"],
+        {"h": "這个幾鐳？", "t": "Tsit ê kuí-lui?", "en": "How much is this?", "tw": "6910-1-1"},
+        {"h": "傷貴了。", "t": "Siunn kuì liáu.", "en": "That's too expensive."},
+        {"h": "較偏會使無？", "t": "Khah phinn ē-sái--bô?", "en": "Can you go a bit cheaper?"},
+        {"h": "我買兩个。", "t": "Guá bué nn̄g ê.", "en": "I'll take two."},
         ["2875-1-1", "Which one do you want?"],
-        ["435-1-1", "Try it and see if the size fits."],
-        ["2110-2-2", "This top suits you."],
-        ["1378-10-2", "It's cheap already, no more haggling!"],
-        ["752-2-1", "The price is very fair."]
-      ],
-      "tips": [
-        { "title": "Buy and sell differ only in tone", "body": "`bé` falls from high: buy. `bē` stays level in the middle: sell. Mixing them up at a market gets interesting." },
-        { "title": "Clothes have their own counter", "body": "Clothing takes `niá`: `tsit niá sann` is \"this top\". Books take `pún`: `tsit pún tsheh`." }
-      ],
-      "region": "Money is `lui` in Singapore and Malaysia, and the market is `pa-sat`, from Malay pasar."
+        ["2110-2-2", "This top suits you."]
+      ]
     },
     {
-      "id": "getting-around", "level": 2, "title": "Getting around", "hanji": "佇佗位",
+      "id": "getting-around",
+      "level": 2,
+      "title": "Getting around",
+      "hanji": "佇佗落",
+      "taiwan": "Where is `tó-uī`, and a plane is `hue-lîng-ki`.",
+      "tips": [
+        {
+          "title": "No \"to\" needed",
+          "body": "`khì` goes straight in front of the place: `khì tshia-thâu` is \"go to the station\"."
+        },
+        {
+          "title": "Some words stay English",
+          "body": "Nobody translates MRT: `guá tsē` MRT is what people say. Mixing in English isn't a mistake, it's how Singapore Hokkien works."
+        }
+      ],
       "words": [
-        ["佗位", "tó-uī", "where"],
+        ["佗落", "tó-lo̍h", "where (toh loh)", "local"],
         ["去", "khì", "to go"],
         ["來", "lâi", "to come"],
         ["行", "kiânn", "to walk"],
         ["路", "lōo", "road"],
         ["車", "tshia", "car, vehicle"],
-        ["公車", "kong-tshia", "bus"],
-        ["火車", "hué-tshia", "train"],
+        ["駛車", "sái-tshia", "to drive"],
+        ["落車", "lo̍h-tshia", "to get off (a bus or train)"],
+        ["火車", "hué-tshia", "train", {"alt": ["hé-tshia"]}],
         ["車頭", "tshia-thâu", "station"],
-        ["飛行機", "hue-lîng-ki", "aeroplane"],
+        ["飛機", "pue-ki", "aeroplane", "local"],
         ["正手", "tsiànn-tshiú", "right hand; right"],
         ["倒手", "tò-tshiú", "left hand; left"],
         ["頭前", "thâu-tsîng", "in front"],
@@ -273,78 +394,70 @@
         ["便所", "piān-sóo", "toilet"]
       ],
       "sentences": [
-        ["5950-1-1", "Where are you all going?"],
-        ["2868-1-1", "Where do you live?"],
-        ["11480-1-1", "Where is this?"],
-        ["3505-1-1", "Excuse me, which way do I walk to get to the station?"],
+        {"h": "你欲去佗落？", "t": "Lí beh khì tó-lo̍h?", "en": "Where are you going?", "tw": "5950-1-1"},
+        {"h": "便所佇佗落？", "t": "Piān-sóo tī tó-lo̍h?", "en": "Where's the toilet?"},
+        {"h": "你徛佇佗落？", "t": "Lí khiā tī tó-lo̍h?", "en": "Where do you live?", "tw": "2868-1-1"},
         ["10532-1-1", "Turn right at the junction ahead and you're there."],
         ["4389-2-1", "Walk straight on, no turns, and you're there."],
-        ["3633-1-1", "The train gets in in ten more minutes."]
-      ],
-      "tips": [
-        { "title": "No \"to\" needed", "body": "`khì` goes straight in front of the place: `khì tshia-thâu` is \"go to the station\"." },
-        { "title": "tī is \"at\"", "body": "`tī tó-uī?` is \"at where?\". Use it for anything you've lost, including the `piān-sóo`." }
-      ],
-      "region": "A bus is `kong-tshia` in Taiwan. Singapore and Malaysia say `ba-su`."
-    },
-    {
-      "id": "home", "level": 2, "title": "At home", "hanji": "阮兜",
-      "words": [
-        ["厝", "tshù", "house, home"],
-        ["厝邊", "tshù-pinn", "neighbour"],
-        ["門", "mn̂g", "door"],
-        ["房間", "pâng-king", "room"],
-        ["灶跤", "tsàu-kha", "kitchen"],
-        ["桌仔", "toh-á", "table"],
-        ["椅仔", "í-á", "chair"],
-        ["眠床", "bîn-tshn̂g", "bed"],
-        ["電話", "tiān-uē", "telephone"],
-        ["起床", "khí-tshn̂g", "to get up"],
-        ["洗身軀", "sé-sin-khu", "to have a bath or shower"],
-        ["歇睏", "hioh-khùn", "to rest"],
-        ["睏", "khùn", "to sleep"],
-        ["𨑨迌", "tshit-thô", "to play, hang out, go on a trip"]
-      ],
-      "sentences": [
-        ["4323-1-1", "Dad, I'm going out."],
-        ["12630-1-1", "When will you be back?"],
-        ["1060-1-1", "Don't come home too late."],
-        ["6802-3-3", "I'll help you wash the dishes."],
-        ["9664-1-1", "Have a little rest, all right?"],
-        ["2534-1-1", "Come over to ours again when you're free."]
-      ],
-      "tips": [
-        { "title": "What the double hyphen means", "body": "In `tńg--lâi` (come back), everything after `--` is said lightly and low. The syllable before it keeps its full tone." },
-        { "title": "The most useful verb", "body": "`tshit-thô` covers playing, hanging out, sightseeing and holidays. `Lâi guán tau tshit-thô` is \"come over\"." }
+        {"h": "我佇遮落車。", "t": "Guá tī tsia lo̍h-tshia.", "en": "I'm getting off here."}
       ]
     },
     {
-      "id": "singapore-malaysia", "level": 2, "title": "Singapore and Malaysia", "hanji": "南洋",
-      "words": [
-        ["驚輸", "kiann-su", "afraid to lose out (kiasu)", "local"],
-        ["家婆", "ke-pô", "busybody (kaypoh)"],
-        ["𤺪", "siān", "weary, fed up (sian)"],
-        ["無聊", "bô-liâu", "bored; pointless (boh liao)"],
-        ["戇", "gōng", "silly, foolish (gong)"],
-        ["紅包", "âng-pau", "red packet (ang pow)"],
-        ["食風", "tsia̍h-hong", "to go on holiday, literally \"eat wind\""],
-        ["雪文", "sap-bûn", "soap (compare Malay sabun)"],
-        ["榴槤", "liû-liân", "durian"],
-        ["鐳", "lui", "money", "local"],
-        ["巴剎", "pa-sat", "market (Malay pasar)", "local"],
-        ["羅的", "lo-ti", "bread (Malay roti)", "local"],
-        ["馬打", "ma-ta", "police (Malay mata-mata)", "local"],
-        ["咖啡店", "ko-pi-tiàm", "coffee shop", "local"]
-      ],
-      "sentences": [],
+      "id": "home",
+      "level": 2,
+      "title": "At home",
+      "hanji": "轉厝",
+      "taiwan": "`tshit-thô` covers hanging out and travelling too, while `tsia̍h-hong` just means being out in the wind.",
       "tips": [
-        { "title": "You may know more than you think", "body": "Kiasu, kaypoh, sian, ang pow and towkay are all Hokkien. If you grew up with Singlish or Manglish, you already have the vocabulary and only need the tones." },
-        { "title": "Same language, different loans", "body": "Taiwan borrowed from Japanese; Singapore and Malaysia borrowed from Malay. People understand each other, but expect a smile when you ask for `lo-ti` in Taipei." }
+        {
+          "title": "What the double hyphen means",
+          "body": "In `tńg--lâi` (come back), everything after `--` is said lightly and low. The syllable before it keeps its full tone."
+        },
+        {
+          "title": "Play, or eat wind",
+          "body": "In Singapore `tshit-thô` is mostly what children do. Going on holiday is `tsia̍h-hong`, literally \"eat wind\"."
+        }
       ],
-      "region": "Recordings in this app are Taiwanese. Words tagged \"No recording\" are regional and aren't in the source dictionary, so ask a local speaker to check your accent."
+      "words": [
+        ["厝", "tshù", "house, home"],
+        ["厝邊", "tshù-pinn", "neighbour"],
+        ["轉厝", "tńg-tshù", "to go home", "local"],
+        ["門", "mn̂g", "door"],
+        ["房間", "pâng-king", "room"],
+        ["灶跤", "tsàu-kha", "kitchen"],
+        ["桌", "toh", "table"],
+        ["椅", "í", "chair"],
+        ["眠床", "bîn-tshn̂g", "bed"],
+        ["電話", "tiān-uē", "telephone"],
+        ["起床", "khí-tshn̂g", "to get up"],
+        ["歇睏", "hioh-khùn", "to rest"],
+        ["睏", "khùn", "to sleep"],
+        ["𨑨迌", "tshit-thô", "to play", {"alt": ["thit-thô"]}]
+      ],
+      "sentences": [
+        {"h": "我欲轉厝了。", "t": "Guá beh tńg-tshù liáu.", "en": "I'm going home now."},
+        ["4323-1-1", "Dad, I'm going out."],
+        {"h": "莫傷晏轉來。", "t": "Mài siunn uànn tńg--lâi.", "en": "Don't come home too late.", "tw": "1060-1-1"},
+        ["6802-3-3", "I'll help you wash the dishes."],
+        ["9664-1-1", "Have a little rest, all right?"],
+        {"h": "有閒來我厝坐。", "t": "Ū-îng lâi guá tshù tsē.", "en": "Come over to my place when you're free.", "tw": "2534-1-1"}
+      ]
     },
     {
-      "id": "weather", "level": 3, "title": "Weather and nature", "hanji": "落雨",
+      "id": "weather",
+      "level": 3,
+      "title": "Weather and nature",
+      "hanji": "落雨",
+      "tips": [
+        {
+          "title": "Skip \"is\"",
+          "body": "Adjectives act like verbs. `Thinn-khì tsin jua̍h` is \"weather very hot\", with no `sī`."
+        },
+        {
+          "title": "Turn up the volume",
+          "body": "From mild to strong: `tsin` (very), `tsiok` (so), `sí-pē` (extremely). The last one is the \"sibei\" of Singlish. It started out as a curse, so keep it for friends and away from grandmothers."
+        }
+      ],
       "words": [
         ["天氣", "thinn-khì", "weather"],
         ["熱", "jua̍h", "hot (weather)"],
@@ -354,28 +467,38 @@
         ["落雨", "lo̍h-hōo", "to rain"],
         ["雨傘", "hōo-suànn", "umbrella"],
         ["風", "hong", "wind"],
-        ["風颱", "hong-thai", "typhoon"],
-        ["日頭", "ji̍t-thâu", "sun"],
+        ["雷公", "luî-kong", "thunder"],
+        ["日頭", "ji̍t-thâu", "sun", {"alt": ["li̍t-thâu"]}],
         ["月娘", "gue̍h-niû", "moon"],
         ["山", "suann", "mountain"],
         ["海", "hái", "sea"],
         ["花", "hue", "flower"]
       ],
       "sentences": [
+        {"h": "落雨了。", "t": "Lo̍h-hōo liáu.", "en": "It's started raining."},
+        {"h": "今仔日真熱。", "t": "Kiann-ji̍t tsin jua̍h.", "en": "It's really hot today.", "tw": "11204-1-1"},
         ["7718-1-2", "It's about to rain. Take an umbrella when you go out."],
         ["9425-1-2", "The weather is getting hotter and hotter."],
-        ["7477-1-1", "In weather this hot, I'm dying for a cold drink."],
-        ["5336-1-1", "It's lovely and cool this afternoon."],
         ["9920-1-1", "It's raining outside. Let's go when it stops."],
         ["1012-1-1", "The moon is very bright tonight."]
-      ],
-      "tips": [
-        { "title": "Skip \"is\"", "body": "Adjectives act like verbs. `Thinn-khì tsin jua̍h` is \"weather very hot\", with no `sī`." },
-        { "title": "Turn up the volume", "body": "From mild to strong: `tsin` (very), `tsiânn` (really), `tsiok` (so), `ū-kàu` (seriously). Add `kah` plus a result to go further: `kuânn kah beh sí`, freezing to death." }
       ]
     },
     {
-      "id": "health", "level": 3, "title": "Body and health", "hanji": "看醫生",
+      "id": "health",
+      "level": 3,
+      "title": "Body and health",
+      "hanji": "看老君",
+      "taiwan": "A doctor is `i-sing` and a hospital is `pēnn-īnn`. Younger Singaporeans will understand both.",
+      "tips": [
+        {
+          "title": "Hurting and loving share a word",
+          "body": "`thiànn` is what your tooth does, and also how a grandmother feels about you: `A-má tsin thiànn--guá`."
+        },
+        {
+          "title": "A doctor from Malay",
+          "body": "`ló-kun` comes from Malay dukun, a healer. The characters 老君 are also the name of a Taoist god whose temples once gave out prescriptions."
+        }
+      ],
       "words": [
         ["頭殼", "thâu-khak", "head"],
         ["目睭", "ba̍k-tsiu", "eye"],
@@ -386,30 +509,38 @@
         ["跤", "kha", "foot, leg"],
         ["腹肚", "pak-tóo", "belly"],
         ["疼", "thiànn", "to hurt; to love dearly"],
-        ["破病", "phuà-pēnn", "to be ill"],
+        ["破病", "phuà-pēnn", "to be ill", {"alt": ["phuà-pīnn"]}],
         ["感冒", "kám-mōo", "to have a cold"],
         ["發燒", "huat-sio", "to have a fever"],
-        ["藥仔", "io̍h-á", "medicine"],
-        ["醫生", "i-sing", "doctor"],
-        ["病院", "pēnn-īnn", "hospital"]
+        ["藥", "io̍h", "medicine"],
+        ["老君", "ló-kun", "doctor", "local"],
+        ["病厝", "pēnn-tshù", "hospital", "local"]
       ],
       "sentences": [
+        {"h": "我頭殼疼。", "t": "Guá thâu-khak thiànn.", "en": "I have a headache."},
         ["1848-2-1", "My stomach is killing me."],
         ["4859-7-1", "Take a temperature and see if there's a fever."],
-        ["5308-7-1", "Go and see a doctor, quickly."],
-        ["2537-1-1", "Remember to take your medicine morning and evening."],
-        ["5890-5-1", "Are you any better after the medicine?"],
-        ["5890-5-2", "It's better since taking the medicine."],
+        {"h": "你食藥未？", "t": "Lí tsia̍h-io̍h--buē?", "en": "Have you taken your medicine?"},
+        {"h": "緊去看老君。", "t": "Kín khì khuànn ló-kun.", "en": "Go and see a doctor, quickly.", "tw": "5308-7-1"},
         ["4729-1-1", "Look after yourself."]
-      ],
-      "tips": [
-        { "title": "Hurting and loving share a word", "body": "`thiànn` is what your tooth does, and also how a grandmother feels about you: `A-má tsin thiànn--guá`." },
-        { "title": "hōo hands it over", "body": "`hōo` means give, let, or \"by\". `Khì hōo i-sing khuànn` is \"go and let the doctor look\"." }
-      ],
-      "region": "Older speakers in Singapore and Penang call a doctor `ló-kun`."
+      ]
     },
     {
-      "id": "feelings", "level": 3, "title": "Feelings", "hanji": "歡喜",
+      "id": "feelings",
+      "level": 3,
+      "title": "Feelings",
+      "hanji": "歡喜",
+      "taiwan": "To like is `kah-ì`, and nervous is `kín-tiunn`.",
+      "tips": [
+        {
+          "title": "mài koh … --ah",
+          "body": "Wrap a verb in `mài koh` and `--ah` to say \"stop doing that now\": `mài koh khàu--ah`, `mài koh siū-khì--ah`."
+        },
+        {
+          "title": "ài does two jobs",
+          "body": "`Guá ài lí` is \"I love you\". `Guá ài tsit ê` is \"I want this one\". In front of a verb it can also mean \"have to\"."
+        }
+      ],
       "words": [
         ["歡喜", "huann-hí", "happy"],
         ["傷心", "siong-sim", "heartbroken, sad"],
@@ -417,10 +548,9 @@
         ["煩惱", "huân-ló", "to worry"],
         ["驚", "kiann", "to be afraid"],
         ["忝", "thiám", "tired"],
-        ["鬱卒", "ut-tsut", "gloomy, bottled up"],
-        ["失望", "sit-bōng", "disappointed"],
-        ["愛", "ài", "to love; to need to"],
-        ["佮意", "kah-ì", "to like"],
+        ["緊張", "kán-tsiong", "nervous, flustered (kan cheong)", "local"],
+        ["愛", "ài", "to want; to love"],
+        ["舒合", "su-kah", "to like (Malay suka)", "local"],
         ["媠", "suí", "beautiful"],
         ["古錐", "kóo-tsui", "cute"],
         ["笑", "tshiò", "to laugh, smile"],
@@ -428,26 +558,34 @@
       ],
       "sentences": [
         ["4771-1-2", "They're feeling happy."],
-        ["3565-1-1", "The person I like is you."],
-        ["3879-1-1", "Today's work wore me out!"],
+        {"h": "我真舒合這个。", "t": "Guá tsin su-kah tsit ê.", "en": "I really like this one."},
+        {"h": "今仔日真忝。", "t": "Kiann-ji̍t tsin thiám.", "en": "I'm worn out today.", "tw": "3879-1-1"},
+        {"h": "莫緊張。", "t": "Mài kán-tsiong.", "en": "Don't panic.", "tw": "8635-1-1"},
         ["4370-1-2", "I'm really angry."],
         ["3656-1-1", "Don't be angry any more!"],
-        ["5796-1-1", "Stop crying now!"],
-        ["1761-1-1", "You've really disappointed me."]
-      ],
-      "tips": [
-        { "title": "mài koh … --ah", "body": "Wrap a verb in `mài koh` and `--ah` to say \"stop doing that now\": `mài koh khàu--ah`, `mài koh siū-khì--ah`." },
-        { "title": "ài before a verb is \"must\"", "body": "`Guá ài lí` is \"I love you\". `Guá ài khì` is \"I have to go\". The next word decides." }
+        ["5796-1-1", "Stop crying now!"]
       ]
     },
     {
-      "id": "work-school", "level": 3, "title": "Work and school", "hanji": "頭路",
+      "id": "work-school",
+      "level": 3,
+      "title": "Work and school",
+      "hanji": "做工",
+      "taiwan": "Going to work is `siōng-pan` and finishing is `hā-pan`.",
+      "tips": [
+        {
+          "title": "Eating a job",
+          "body": "To be employed is `tsia̍h thâu-lōo`, literally \"eat a job\". The verb `tsia̍h` turns up wherever something keeps you alive."
+        },
+        {
+          "title": "Busy is \"no free time\"",
+          "body": "`îng` is free time. `bô-îng` is busy, and `ū-îng--bô?` asks if someone has a moment."
+        }
+      ],
       "words": [
         ["頭路", "thâu-lōo", "job"],
         ["公司", "kong-si", "company"],
-        ["上班", "siōng-pan", "to go to work, be at work"],
-        ["下班", "hā-pan", "to finish work"],
-        ["同事", "tông-sū", "colleague"],
+        ["做工", "tsò-kang", "to work, go to work"],
         ["開會", "khui-huē", "to have a meeting"],
         ["工課", "khang-khuè", "work, tasks"],
         ["無閒", "bô-îng", "busy"],
@@ -460,90 +598,103 @@
         ["電腦", "tiān-náu", "computer"]
       ],
       "sentences": [
-        ["7897-2-1", "What line of work are you in?"],
-        ["199-1-1", "I have to work five days a week."],
+        {"h": "你做甚物頭路？", "t": "Lí tsò sím-mih thâu-lōo?", "en": "What work do you do?", "tw": "7897-2-1"},
+        {"h": "我明仔載愛做工。", "t": "Guá miâ-tsài ài tsò-kang.", "en": "I have to work tomorrow."},
         ["519-1-1", "I've got a lot of work."],
-        ["6652-1-2", "I've forgotten what time the meeting is."],
         ["2439-12-1", "Are you free?"],
-        ["4035-1-1", "You should work a bit harder."],
-        ["2456-1-1", "It's dark! Time to knock off!"]
-      ],
-      "tips": [
-        { "title": "Eating a job", "body": "To be employed is `tsia̍h thâu-lōo`, literally \"eat a job\". The verb `tsia̍h` turns up wherever something keeps you alive." },
-        { "title": "Busy is \"no free time\"", "body": "`îng` is free time. `bô-îng` is busy, and `ū-îng--bô?` asks if someone has a moment." }
-      ],
-      "region": "In Singapore and Malaysia, going to work is `tsò-kang`, and older speakers call a teacher `sin-senn`."
-    },
-    {
-      "id": "saying-no", "level": 3, "title": "Asking and refusing", "hanji": "毋是",
-      "words": [
-        ["無", "bô", "not have; did not"],
-        ["毋", "m̄", "not; not willing to"],
-        ["袂", "bē", "cannot; will not"],
-        ["莫", "mài", "don't"],
-        ["毋通", "m̄-thang", "you mustn't"],
-        ["猶未", "iáu-buē", "not yet"],
-        ["毋是", "m̄ sī", "is not"],
-        ["知影", "tsai-iánn", "to know"],
-        ["毋知", "m̄ tsai", "don't know"],
-        ["敢", "kám", "(makes a yes/no question)"],
-        ["啥物", "siánn-mih", "what"],
-        ["按怎", "án-tsuánn", "how; what's wrong"],
-        ["當時", "tang-sî", "when"],
-        ["會當", "ē-tàng", "can, be able to"],
-        ["會使", "ē-sái", "may, be allowed to"]
-      ],
-      "sentences": [
-        ["7469-1-1", "Do you want to go?"],
-        ["7069-3-1", "I don't want to go!"],
-        ["3401-2-1", "I don't know!"],
-        ["990-1-1", "This isn't mine."],
-        ["8414-2-2", "Is this yours?"],
-        ["4917-2-1", "Could you lend me your eraser?"],
-        ["7318-1-1", "I don't know how to do this. Please show me."]
-      ],
-      "tips": [
-        { "title": "Four ways to say no", "body": "`bô` is about fact: it isn't there, it didn't happen. `m̄` is about will: I won't. `bē` is about ability: I can't. `mài` is an order: don't." },
-        { "title": "Two ways to ask yes or no", "body": "Put `kám` before the verb, or `--bô` at the end. `Lí kám beh khì?` and `Lí beh khì--bô?` ask the same thing; `kám` can sound more doubtful." }
-      ],
-      "region": "Singapore and Malaysia use `ē-sái` for most kinds of \"can\", and `bē-sái` for \"cannot\"."
-    },
-    {
-      "id": "opinions", "level": 4, "title": "Opinions and discussion", "hanji": "看法",
-      "words": [
-        ["看法", "khuànn-huat", "view, opinion"],
-        ["想法", "siūnn-huat", "idea, way of thinking"],
-        ["意見", "ì-kiàn", "opinion, objection"],
-        ["同意", "tông-ì", "to agree"],
-        ["反對", "huán-tuì", "to oppose"],
-        ["相信", "siong-sìn", "to believe"],
-        ["建議", "kiàn-gī", "to suggest; suggestion"],
-        ["考慮", "khó-lī", "to consider"],
-        ["決定", "kuat-tīng", "to decide; decision"],
-        ["討論", "thó-lūn", "to discuss"],
-        ["道理", "tō-lí", "reason, sense"],
-        ["問題", "būn-tê", "problem, question"],
-        ["影響", "íng-hióng", "to affect; influence"],
-        ["經驗", "king-giām", "experience"],
-        ["責任", "tsik-jīm", "responsibility"]
-      ],
-      "sentences": [
-        ["2128-4-1", "How do you see it?"],
-        ["2230-1-1", "I agree with your view."],
-        ["2231-1-1", "I believe you feel the same way."],
-        ["7627-1-1", "What you say makes sense."],
-        ["1129-1-1", "I'm against the way you're doing this."],
-        ["564-4-1", "Let me think about it."],
-        ["4894-2-1", "Do you have any good suggestions?"],
-        ["1885-1-1", "Up to you! I've no objection!"]
-      ],
-      "tips": [
-        { "title": "Formal words, formal readings", "body": "Many characters have two readings. Everyday `tuā` (big) becomes `tāi` in compounds; `lâng` (person) becomes `jîn`. The abstract words in this unit are mostly literary readings, which is why they sound closer to Mandarin." },
-        { "title": "Disagree gently", "body": "Give the other person their due first: `Lí án-ne kóng ū-lí` (what you say makes sense), then your `m̄-koh` (but)." }
+        ["6652-1-2", "I've forgotten what time the meeting is."],
+        ["4035-1-1", "You should work a bit harder."]
       ]
     },
     {
-      "id": "proverbs", "level": 4, "title": "Proverbs", "hanji": "俗諺",
+      "id": "saying-no",
+      "level": 3,
+      "title": "Asking and refusing",
+      "hanji": "會使無",
+      "taiwan": "Taiwan often asks with `kám` before the verb, uses `ē-tàng` for \"able to\", and says `siánn-mih` for \"what\".",
+      "tips": [
+        {
+          "title": "Four ways to say no",
+          "body": "`bô` is about fact: it isn't there, it didn't happen. `m̄` turns \"is\" and \"know\" negative. `buē` is about ability: can't. `mài` is about wanting: don't, or don't want."
+        },
+        {
+          "title": "Can or not?",
+          "body": "`Ē-sái--bô?` is the original of \"can or not?\". Say yes with `ē-sái` and no with `buē-sái`. `--bô` at the end turns most statements into a question."
+        }
+      ],
+      "words": [
+        ["無", "bô", "not have; did not"],
+        ["毋", "m̄", "not; not willing to"],
+        ["袂", "bē", "cannot; will not (buay)", {"sg": ["袂", "buē"], "id": "x-bue7-cannot"}],
+        ["莫", "mài", "don't; don't want"],
+        ["會使", "ē-sái", "can, may (eh sai)"],
+        ["袂使", "buē-sái", "cannot, not allowed (buay sai)", "local"],
+        ["猶未", "iáu-buē", "not yet"],
+        ["毋是", "m̄ sī", "is not"],
+        ["知影", "tsai-iánn", "to know"],
+        ["毋捌", "m̄ bat", "don't know, don't understand; never"],
+        ["甚物", "sím-mih", "what (simi)", "local"],
+        ["為甚物", "uī-sím-mih", "why", "local"],
+        ["按怎", "án-tsuánn", "how; what's wrong"],
+        ["當時", "tang-sî", "when", {"sg": ["當時", "tiang-sî"]}]
+      ],
+      "sentences": [
+        {"h": "會使無？", "t": "Ē-sái--bô?", "en": "Is that OK?"},
+        {"h": "愛去莫？", "t": "Ài khì mài?", "en": "Do you want to go?"},
+        {"h": "我莫去。", "t": "Guá mài khì.", "en": "I don't want to go.", "tw": "7069-3-1"},
+        {"h": "我毋知影。", "t": "Guá m̄ tsai-iánn.", "en": "I don't know.", "tw": "3401-2-1"},
+        {"h": "這是甚物？", "t": "Tse sī sím-mih?", "en": "What's this?", "tw": "7068-1-1"},
+        ["990-1-1", "This isn't mine."],
+        {"h": "你當時欲轉來？", "t": "Lí tiang-sî beh tńg--lâi?", "en": "When are you coming back?", "tw": "12630-1-1"}
+      ]
+    },
+    {
+      "id": "opinions",
+      "level": 4,
+      "title": "Opinions and discussion",
+      "hanji": "看法",
+      "taiwan": "These formal words are more common in Taiwan, where Hokkien is used on the news. In Singapore many speakers switch to English or Mandarin here.",
+      "tips": [
+        {
+          "title": "Formal words, formal readings",
+          "body": "Many characters have two readings. Everyday `tuā` (big) becomes `tāi` in compounds; `lâng` (person) becomes `jîn`. The abstract words in this unit are mostly literary readings, which is why they sound closer to Mandarin."
+        },
+        {
+          "title": "Disagree gently",
+          "body": "Give the other person their due first: `Lí án-ne kóng ū-lí` (what you say makes sense), then your `m̄-koh` (but)."
+        }
+      ],
+      "words": [
+        ["看法", "khuànn-huat", "view, opinion"],
+        ["意見", "ì-kiàn", "opinion, objection"],
+        ["同意", "tông-ì", "to agree", {"sg": ["同意", "tâng-ì"]}],
+        ["反對", "huán-tuì", "to oppose"],
+        ["相信", "siong-sìn", "to believe"],
+        ["建議", "kiàn-gī", "to suggest; suggestion"],
+        ["考慮", "khó-lī", "to consider", {"sg": ["考慮", "khó-lū"]}],
+        ["決定", "kuat-tīng", "to decide; decision"],
+        ["討論", "thó-lūn", "to discuss"],
+        ["道理", "tō-lí", "reason, sense"],
+        ["問題", "būn-tê", "problem, question", {"sg": ["問題", "būn-tuê"]}],
+        ["影響", "íng-hióng", "to affect; influence"],
+        ["經驗", "king-giām", "experience"],
+        ["責任", "tsik-jīm", "responsibility"],
+        ["定著", "tiānn-tio̍h", "definitely"]
+      ],
+      "sentences": [
+        {"h": "你感覺按怎？", "t": "Lí kám-kak án-tsuánn?", "en": "What do you think?", "tw": "2128-4-1"},
+        ["7627-1-1", "What you say makes sense."],
+        {"h": "你講毋著了。", "t": "Lí kóng m̄-tio̍h liáu.", "en": "You've got that wrong.", "tw": "7069-3-2"},
+        {"h": "予我想一下。", "t": "Hōo guá siūnn--tsi̍t-ē.", "en": "Let me think about it.", "tw": "564-4-1"},
+        {"h": "咱慢慢講。", "t": "Lán bān-bān kóng.", "en": "Let's talk it over calmly.", "tw": "10519-1-1"},
+        ["1885-1-1", "Up to you! I've no objection!"]
+      ]
+    },
+    {
+      "id": "proverbs",
+      "level": 4,
+      "title": "Proverbs",
+      "hanji": "俗諺",
       "proverbs": [
         [26865, "One blade of grass, one drop of dew.", "Everyone is provided for. Keep going and your turn will come."],
         [27073, "Eating comes before the emperor.", "Never disturb someone at a meal."],
@@ -552,7 +703,7 @@
         [26891, "People act; heaven watches.", "What you do is seen, even when nobody is there."],
         [27076, "Eat in a hurry and you'll break the bowl.", "Rushing ruins things."],
         [27144, "No fish? Prawns will do.", "Make do with second best."],
-        [27161, "You have to fight to win.", "The most quoted line in Taiwan, and a karaoke anthem."],
+        [27161, "You have to fight to win.", "The chorus of a karaoke classic, sung in Singapore as loudly as in Taiwan."],
         [27162, "If you want to look good, don't mind the runny nose.", "Dressing up for the cold has a price."],
         [27169, "Everything is hard at the start.", "Beginning is the worst part. True of Hokkien too."],
         [26973, "If you're willing to be an ox, you'll always find a plough.", "Work is there for anyone who'll do it."],
@@ -560,131 +711,335 @@
         [27069, "Sweet and salty eaters get smelly shins.", "Too much rich food catches up with you."],
         [27003, "Those with children have one fate; those without have another.", "Accept the life you're given."]
       ],
-      "words": [], "sentences": [],
+      "words": [],
+      "sentences": [],
       "tips": [
-        { "title": "Learn one, use it at dinner", "body": "Proverbs are called `sio̍k-gān`. Dropping one at the right moment earns more goodwill than any amount of grammar." },
-        { "title": "Listen for the rhyme", "body": "Many are built on rhyme and rhythm. Play each one a few times and copy the beat before you worry about single words." }
+        {
+          "title": "Learn one, use it at dinner",
+          "body": "Proverbs are called `sio̍k-gān`. Dropping one at the right moment earns more goodwill than any amount of grammar."
+        },
+        {
+          "title": "Listen for the rhyme",
+          "body": "Many are built on rhyme and rhythm. Play each one a few times and copy the beat before you worry about single words."
+        }
       ]
     }
   ],
   "dialogues": [
-    { "id": "first-meeting", "level": 1, "title": "Meeting someone new", "scene": "A friend introduces you at a gathering.", "roles": ["You", "New friend"],
+    {
+      "id": "first-meeting",
+      "level": 1,
+      "title": "Meeting someone new",
+      "scene": "A cousin's housewarming. An auntie wants to know who you are.",
+      "roles": ["You", "Auntie"],
       "lines": [
-        [0, "3639-1-1", "Pleased to meet you."],
-        [1, "4776-3-1", "May I ask your surname?"],
-        [0, { "open": ["我姓＿＿。", "Guá sènn ＿＿."] }, "My surname is ＿＿."],
-        [1, "2894-1-1", "Where's your home?"],
-        [0, { "open": ["我蹛佇＿＿。", "Guá tuà tī ＿＿."] }, "I live in ＿＿."],
-        [1, "7897-2-1", "What line of work are you in?"],
+        [0, {"h": "你好。", "t": "Lí hó."}, "Hello."],
+        [1, {"h": "你叫甚物名？", "t": "Lí kiò sím-mih miâ?", "tw": "1402-5-1"}, "What's your name?"],
+        [0, {"open": ["我叫＿＿。", "Guá kiò ＿＿."]}, "I'm called ＿＿."],
+        [1, {"h": "你徛佇佗落？", "t": "Lí khiā tī tó-lo̍h?", "tw": "2868-1-1"}, "Where do you live?"],
+        [0, {"open": ["我徛佇＿＿。", "Guá khiā tī ＿＿."]}, "I live in ＿＿."],
+        [1, {"h": "你做甚物頭路？", "t": "Lí tsò sím-mih thâu-lōo?", "tw": "7897-2-1"}, "What work do you do?"],
         [0, "4997-1-1", "I'm a student."]
-      ] },
-    { "id": "have-you-eaten", "level": 1, "title": "Have you eaten?", "scene": "Two friends run into each other around lunchtime.", "roles": ["Friend", "You"],
+      ]
+    },
+    {
+      "id": "have-you-eaten",
+      "level": 1,
+      "title": "Have you eaten?",
+      "scene": "You run into a friend near the hawker centre.",
+      "roles": ["Friend", "You"],
       "lines": [
         [0, "1653-2-1", "Have you eaten?"],
         [1, "1653-1-1", "I haven't eaten yet."],
-        [1, "5062-1-1", "I'm hungry."],
-        [0, "4770-5-2", "I'm having fried rice. You?"],
+        [0, {"h": "愛食甚物？", "t": "Ài tsia̍h sím-mih?"}, "What do you want to eat?"],
         [1, "3529-3-1", "A bowl of noodles, please."],
-        [1, "3336-1-1", "I'm full now."],
-        [0, "2607-5-1", "Come on, let's go and get shaved ice."]
-      ] },
-    { "id": "market", "level": 2, "title": "Haggling at the market", "scene": "A fruit and vegetable stall, late morning.", "roles": ["You", "Stallholder"],
+        [0, {"h": "愛薟莫？", "t": "Ài hiam mài?"}, "Do you want it spicy?"],
+        [1, {"h": "莫傷薟。", "t": "Mài siunn hiam."}, "Not too spicy."],
+        [0, {"h": "好，我去叫。", "t": "Hó, guá khì kiò."}, "OK, I'll go and order."]
+      ]
+    },
+    {
+      "id": "kopitiam",
+      "level": 1,
+      "title": "Ordering at the kopitiam",
+      "scene": "The drinks uncle is waiting. There's a queue behind you.",
+      "roles": ["You", "Uncle"],
       "lines": [
-        [0, "6998-1-1", "Boss, how much is a catty of bananas?"],
-        [1, "2585-1-1", "A hundred dollars."],
-        [0, "12274-1-1", "Boss, I'll take everything that's left. Do me a better price."],
-        [1, "1378-10-2", "It's cheap already, no more haggling!"],
-        [0, "3524-3-1", "Boss! Throw in a couple of spring onions?"],
-        [1, "7069-2-1", "All right, all right! Stop pestering me!"]
-      ] },
-    { "id": "going-out", "level": 2, "title": "Going out", "scene": "You're at the door. Dad has questions.", "roles": ["You", "Dad"],
+        [1, {"h": "愛啉咖啡抑是茶？", "t": "Ài lim ko-pi ia̍h-sī tê?", "tw": "3236-1-1"}, "Do you want coffee or tea?"],
+        [0, {"h": "頭家，一杯咖啡烏。", "t": "Thâu-ke, tsi̍t pue ko-pi-oo."}, "Boss, one black coffee."],
+        [1, {"h": "燒的抑是冰的？", "t": "Sio--ê ia̍h-sī ping--ê?"}, "Hot or iced?"],
+        [0, {"h": "燒的。", "t": "Sio--ê."}, "Hot."],
+        [1, {"h": "佇遮食抑是打包？", "t": "Tī tsia tsia̍h ia̍h-sī tá-pau?"}, "Having it here or taking away?"],
+        [0, {"h": "打包。幾鐳？", "t": "Tá-pau. Kuí-lui?"}, "Takeaway. How much?"],
+        [1, {"h": "一箍二。", "t": "Tsi̍t khoo jī."}, "A dollar twenty."]
+      ]
+    },
+    {
+      "id": "market",
+      "level": 2,
+      "title": "Bargaining at the market",
+      "scene": "The wet market, before nine in the morning.",
+      "roles": ["You", "Stallholder"],
+      "lines": [
+        [
+          0,
+          {"h": "頭家，弓蕉一斤幾鐳？", "t": "Thâu-ke, king-tsio tsi̍t kin kuí-lui?", "tw": "6998-1-1"},
+          "Boss, how much is a kati of bananas?"
+        ],
+        [1, {"h": "五箍。", "t": "Gōo khoo."}, "Five dollars."],
+        [0, {"h": "傷貴了。較偏會使無？", "t": "Siunn kuì liáu. Khah phinn ē-sái--bô?"}, "Too expensive. Can you go a bit cheaper?"],
+        [1, {"h": "袂使啦，真偏了。", "t": "Buē-sái--lah, tsin phinn liáu.", "tw": "1378-10-2"}, "Cannot, it's cheap already."],
+        [0, {"h": "好啦，我買兩斤。", "t": "Hó--lah, guá bué nn̄g kin."}, "All right, I'll take two katis."],
+        [1, {"h": "感謝！閣來！", "t": "Kám-siā! Koh lâi!"}, "Thanks! Come again!"]
+      ]
+    },
+    {
+      "id": "going-out",
+      "level": 2,
+      "title": "Going out",
+      "scene": "You're at the door. Dad has questions.",
+      "roles": ["You", "Dad"],
       "lines": [
         [0, "4323-1-1", "Dad, I'm going out."],
-        [1, "2863-1-1", "Where are you going?"],
-        [0, "3538-2-2", "I'm going to wander round the shops."],
+        [1, {"h": "你欲去佗落？", "t": "Lí beh khì tó-lo̍h?", "tw": "5950-1-1"}, "Where are you going?"],
+        [0, {"h": "我欲去巴剎買物件。", "t": "Guá beh khì pa-sat bué mi̍h-kiānn."}, "I'm going to the market to buy some things."],
         [1, "7718-1-2", "It's about to rain. Take an umbrella."],
-        [1, "12630-1-1", "When will you be back?"],
-        [0, { "open": ["我＿＿點轉來。", "Guá ＿＿ tiám tńg--lâi."] }, "I'll be back at ＿＿ o'clock."],
-        [1, "1060-1-1", "Don't come home too late."]
-      ] },
-    { "id": "plans", "level": 2, "title": "Making plans", "scene": "A friend has the evening free.", "roles": ["Friend", "You"],
+        [1, {"h": "你當時欲轉來？", "t": "Lí tiang-sî beh tńg--lâi?", "tw": "12630-1-1"}, "When are you coming back?"],
+        [0, {"open": ["我＿＿點轉來。", "Guá ＿＿ tiám tńg--lâi."]}, "I'll be back at ＿＿ o'clock."],
+        [1, {"h": "莫傷晏轉來。", "t": "Mài siunn uànn tńg--lâi.", "tw": "1060-1-1"}, "Don't come home too late."]
+      ]
+    },
+    {
+      "id": "plans",
+      "level": 2,
+      "title": "Making plans",
+      "scene": "A friend has the evening free.",
+      "roles": ["Friend", "You"],
       "lines": [
         [0, "2439-12-1", "Are you free?"],
-        [0, "5364-1-1", "I'd like to ask you out somewhere."],
-        [1, "3538-2-1", "Shall we go and see a film?"],
-        [0, "7019-2-1", "You want to go? Sure!"],
-        [0, "1490-1-1", "What time are you heading out?"],
-        [1, { "open": ["＿＿點。", "＿＿ tiám."] }, "＿＿ o'clock."],
-        [0, "5823-1-1", "Wait for me at the corner by the house, please."],
-        [1, "6855-1-1", "We'll go together."]
-      ] },
-    { "id": "directions", "level": 3, "title": "Finding the station", "scene": "You're lost, with a train to catch.", "roles": ["You", "Passer-by"],
+        [1, {"h": "有啊，甚物代誌？", "t": "Ū--ah, sím-mih tāi-tsì?"}, "Yes, what's up?"],
+        [0, {"h": "愛去看戲莫？", "t": "Ài khì khuànn-hì mài?", "tw": "3538-2-1"}, "Want to go and see a film?"],
+        [1, {"h": "好啊。幾點？", "t": "Hó--ah. Kuí tiám?"}, "Sure. What time?"],
+        [0, {"open": ["＿＿點。", "＿＿ tiám."]}, "＿＿ o'clock."],
+        [1, {"h": "佇佗落？", "t": "Tī tó-lo̍h?", "tw": "2860-2-2"}, "Where?"],
+        [0, {"h": "佇車頭等我。", "t": "Tī tshia-thâu tán guá."}, "Wait for me at the station."]
+      ]
+    },
+    {
+      "id": "directions",
+      "level": 3,
+      "title": "Finding the station",
+      "scene": "You've walked out of the wrong exit.",
+      "roles": ["You", "Passer-by"],
       "lines": [
-        [0, "3505-1-1", "Excuse me, which way do I walk to get to the station?"],
+        [0, {"h": "請問，車頭佇佗落？", "t": "Tshiánn-mn̄g, tshia-thâu tī tó-lo̍h?", "tw": "3505-1-1"}, "Excuse me, where's the station?"],
         [1, "4389-2-1", "Walk straight on, no turns, and you're there."],
-        [0, "5494-1-1", "If I only go now, will I make it?"],
-        [1, "3633-1-1", "The train gets in in ten more minutes."],
-        [0, "2415-1-1", "Thank you!"],
-        [1, "6421-1-1", "Have a safe journey."]
-      ] },
-    { "id": "unwell", "level": 3, "title": "Feeling unwell", "scene": "Your friend notices you don't look right.", "roles": ["You", "Friend"],
+        [0, {"h": "遠無？", "t": "Hn̄g--bô?"}, "Is it far?"],
+        [1, {"h": "無遠，五分鐘。", "t": "Bô hn̄g, gōo hun-tsing."}, "Not far, five minutes."],
+        [0, {"h": "感謝你。", "t": "Kám-siā--lí.", "tw": "2415-1-1"}, "Thank you."],
+        [1, {"h": "慢慢行。", "t": "Bān-bān-kiânn."}, "Take care."]
+      ]
+    },
+    {
+      "id": "unwell",
+      "level": 3,
+      "title": "Feeling unwell",
+      "scene": "Your friend notices you don't look right.",
+      "roles": ["Friend", "You"],
       "lines": [
-        [0, "1848-2-1", "My stomach is killing me."],
-        [1, "4859-7-1", "Take your temperature and see if you've got a fever."],
-        [0, "2119-1-1", "I feel like throwing up."],
-        [1, "5308-7-1", "Go and see a doctor, quickly."],
-        [1, "5890-5-1", "Are you any better after the medicine?", "The next day"],
-        [0, "5890-5-2", "It's better since taking the medicine."],
-        [1, "4729-1-1", "Look after yourself."]
-      ] },
-    { "id": "dinner-guest", "level": 3, "title": "A guest for dinner", "scene": "You've been invited over, and the table is full.", "roles": ["Host", "You"],
+        [0, {"h": "你按怎？", "t": "Lí án-tsuánn?"}, "What's wrong?"],
+        [1, "1848-2-1", "My stomach is killing me."],
+        [0, {"h": "你食藥未？", "t": "Lí tsia̍h-io̍h--buē?"}, "Have you taken any medicine?"],
+        [1, {"h": "猶未。", "t": "Iáu-buē."}, "Not yet."],
+        [0, {"h": "緊去看老君。", "t": "Kín khì khuànn ló-kun.", "tw": "5308-7-1"}, "Go and see a doctor, quickly."],
+        [0, {"h": "有較好無？", "t": "Ū khah hó--bô?"}, "Any better?", "The next day"],
+        [1, {"h": "較好了，感謝。", "t": "Khah hó liáu, kám-siā."}, "Better now, thanks."],
+        [0, "4729-1-1", "Look after yourself."]
+      ]
+    },
+    {
+      "id": "dinner-guest",
+      "level": 3,
+      "title": "A guest for dinner",
+      "scene": "You've been invited over, and the table is full.",
+      "roles": ["Host", "You"],
       "lines": [
         [0, "5643-3-1", "Come on, eat up, don't be polite."],
         [1, "3688-1-3", "This one tastes good."],
         [0, "2439-12-3", "Is the food salty enough?"],
-        [1, "6158-2-1", "This dish is just to my taste."],
+        [1, {"h": "無鹹，拄好。", "t": "Bô kiâm, tú-hó."}, "Not salty, just right."],
         [0, "9094-1-1", "Eat while it's hot. It's no good once it's cold."],
-        [1, "3336-1-1", "I'm full."],
-        [0, "14362-1-1", "Safe home, and come again when you're free!"]
-      ] },
-    { "id": "old-friend", "level": 4, "title": "Bumping into an old friend", "scene": "On the street, after far too long.", "roles": ["Old friend", "You"],
+        [1, "10287-1-1", "I'm really full."],
+        [0, {"h": "有閒閣來坐。", "t": "Ū-îng koh lâi tsē.", "tw": "14362-1-1"}, "Come round again when you're free."]
+      ]
+    },
+    {
+      "id": "old-friend",
+      "level": 4,
+      "title": "Bumping into an old friend",
+      "scene": "On the MRT platform, after far too long.",
+      "roles": ["Old friend", "You"],
       "lines": [
-        [0, "328-1-1", "Tan! Long time no see! What's been keeping you so busy?"],
-        [1, "3454-1-1", "I've been busy lately. I can't get away."],
-        [0, "463-1-1", "Want to come to ours tonight and let us treat you?"],
-        [1, "2974-1-1", "I'm busy today. I'll come and see you another day."],
-        [0, "2534-1-1", "Come over to ours again when you're free."],
-        [1, "2415-1-1", "Thank you!"]
-      ] },
-    { "id": "making-up", "level": 4, "title": "Making up", "scene": "You've upset someone. Shaved ice may help.", "roles": ["You", "Friend"],
+        [0, {"h": "真久無看著你了！", "t": "Tsin kú bô khuànn-tio̍h lí liáu!"}, "I haven't seen you in ages!"],
+        [1, {"h": "歹勢，我真無閒。", "t": "Pháinn-sè, guá tsin bô-îng."}, "Sorry, I've been really busy."],
+        [0, {"h": "你這陣做甚物頭路？", "t": "Lí tsit-tsūn tsò sím-mih thâu-lōo?"}, "What are you working as now?"],
+        [1, {"open": ["我做＿＿。", "Guá tsò ＿＿."]}, "I work as ＿＿."],
+        [0, {"h": "有閒來我厝坐。", "t": "Ū-îng lâi guá tshù tsē.", "tw": "2534-1-1"}, "Come over to my place when you're free."],
+        [1, {"h": "好啊，明仔載會使無？", "t": "Hó--ah, miâ-tsài ē-sái--bô?"}, "Sure, is tomorrow OK?"],
+        [0, {"h": "會使，會使！", "t": "Ē-sái, ē-sái!"}, "Can, can!"]
+      ]
+    },
+    {
+      "id": "making-up",
+      "level": 4,
+      "title": "Making up",
+      "scene": "You've upset someone. Dinner may help.",
+      "roles": ["You", "Friend"],
       "lines": [
         [0, "3656-1-1", "Don't be angry any more!"],
         [1, "4370-1-2", "I'm really angry."],
-        [0, "5795-1-1", "How come?"],
+        [0, {"h": "歹勢啦，是我毋著。", "t": "Pháinn-sè--lah, sī guá m̄-tio̍h.", "tw": "1826-1-1"}, "Sorry, I was in the wrong."],
         [1, "1761-1-1", "You've really disappointed me."],
-        [0, "3431-1-1", "Please don't hold it against me."],
-        [1, "564-4-1", "Let me think about it."],
-        [0, "2607-5-1", "Come on, let's go and get shaved ice."],
-        [1, "7069-2-1", "All right, all right! Stop pestering me!"]
-      ] }
+        [0, {"h": "我請你食飯，會使無？", "t": "Guá tshiánn lí tsia̍h-pn̄g, ē-sái--bô?", "tw": "11380-4-2"}, "Dinner's on me, OK?"],
+        [1, {"h": "好啦，好啦。莫閣按呢。", "t": "Hó--lah, hó--lah. Mài koh án-ne."}, "All right, all right. Don't do it again."]
+      ]
+    }
   ],
   "tones": [
-    { "n": 1, "name": "High and level", "contour": [5, 5], "how": "Hold it high, like the first note of a tune.", "words": [["風", "hong", "wind"], ["花", "hue", "flower"], ["車", "tshia", "car"], ["山", "suann", "mountain"], ["衫", "sann", "clothes"], ["刀", "to", "knife"], ["雞", "ke", "chicken"]] },
-    { "n": 2, "name": "High falling", "contour": [5, 1], "how": "Start high and drop fast, like a firm \"No!\".", "words": [["狗", "káu", "dog"], ["水", "tsuí", "water"], ["手", "tshiú", "hand"], ["海", "hái", "sea"], ["火", "hué", "fire"], ["酒", "tsiú", "alcohol"], ["短", "té", "short"]] },
-    { "n": 3, "name": "Low falling", "contour": [2, 1], "how": "Start low and sink, like a tired sigh.", "words": [["菜", "tshài", "vegetables"], ["四", "sì", "four"], ["厝", "tshù", "house"], ["貴", "kuì", "expensive"], ["褲", "khòo", "trousers"], ["布", "pòo", "cloth"], ["店", "tiàm", "shop"]] },
-    { "n": 4, "name": "Low and stopped", "contour": [3, 2], "short": true, "how": "Low and cut off. Close your throat or lips on -p, -t, -k or -h.", "words": [["七", "tshit", "seven"], ["鐵", "thih", "iron"], ["肉", "bah", "meat"], ["骨", "kut", "bone"], ["鴨", "ah", "duck"], ["筆", "pit", "pen"], ["桌", "toh", "table"]] },
-    { "n": 5, "name": "Rising", "contour": [2, 4], "how": "Dip, then rise, like asking \"huh?\".", "words": [["人", "lâng", "person"], ["茶", "tê", "tea"], ["魚", "hî", "fish"], ["錢", "tsînn", "money"], ["門", "mn̂g", "door"], ["猴", "kâu", "monkey"], ["牛", "gû", "cow"]] },
-    { "n": 7, "name": "Middle and level", "contour": [3, 3], "how": "Your ordinary speaking pitch, held flat.", "words": [["雨", "hōo", "rain"], ["五", "gōo", "five"], ["飯", "pn̄g", "rice"], ["大", "tuā", "big"], ["路", "lōo", "road"], ["樹", "tshiū", "tree"], ["病", "pēnn", "illness"]] },
-    { "n": 8, "name": "High and stopped", "contour": [5, 5], "short": true, "how": "High, short and cut off, like flicking a switch.", "words": [["食", "tsia̍h", "to eat"], ["日", "ji̍t", "day"], ["月", "gue̍h", "moon"], ["十", "tsa̍p", "ten"], ["六", "la̍k", "six"], ["石", "tsio̍h", "stone"], ["鹿", "lo̍k", "deer"]] }
+    {
+      "n": 1,
+      "name": "High and level",
+      "how": "Hold it high, like the first note of a tune.",
+      "words": [
+        ["風", "hong", "wind"],
+        ["花", "hue", "flower"],
+        ["車", "tshia", "car"],
+        ["山", "suann", "mountain"],
+        ["衫", "sann", "clothes"],
+        ["刀", "to", "knife"]
+      ]
+    },
+    {
+      "n": 2,
+      "name": "High falling",
+      "how": "Start high and drop fast, like a firm \"No!\".",
+      "words": [
+        ["狗", "káu", "dog"],
+        ["水", "tsuí", "water"],
+        ["手", "tshiú", "hand"],
+        ["海", "hái", "sea"],
+        ["火", "hué", "fire"],
+        ["酒", "tsiú", "alcohol"]
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Low falling",
+      "how": "Start low and sink, like a tired sigh.",
+      "words": [
+        ["菜", "tshài", "vegetables"],
+        ["四", "sì", "four"],
+        ["厝", "tshù", "house"],
+        ["貴", "kuì", "expensive"],
+        ["褲", "khòo", "trousers"],
+        ["布", "pòo", "cloth"],
+        ["店", "tiàm", "shop"]
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Low and stopped",
+      "how": "Low and cut off. Close your throat or lips on -p, -t, -k or -h.",
+      "words": [
+        ["七", "tshit", "seven"],
+        ["鐵", "thih", "iron"],
+        ["肉", "bah", "meat"],
+        ["骨", "kut", "bone"],
+        ["鴨", "ah", "duck"],
+        ["筆", "pit", "pen"],
+        ["桌", "toh", "table"]
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Rising",
+      "how": "Dip, then rise, like asking \"huh?\".",
+      "words": [
+        ["人", "lâng", "person"],
+        ["茶", "tê", "tea"],
+        ["魚", "hî", "fish"],
+        ["錢", "tsînn", "money"],
+        ["門", "mn̂g", "door"],
+        ["猴", "kâu", "monkey"],
+        ["牛", "gû", "cow"]
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Low and level",
+      "how": "Your relaxed speaking pitch, held flat.",
+      "words": [
+        ["雨", "hōo", "rain"],
+        ["五", "gōo", "five"],
+        ["飯", "pn̄g", "rice"],
+        ["大", "tuā", "big"],
+        ["路", "lōo", "road"],
+        ["樹", "tshiū", "tree"],
+        ["病", "pēnn", "illness"]
+      ]
+    },
+    {
+      "n": 8,
+      "name": "High and stopped",
+      "how": "High, short and cut off, like flicking a switch.",
+      "words": [
+        ["食", "tsia̍h", "to eat"],
+        ["日", "ji̍t", "day"],
+        ["月", "gue̍h", "moon"],
+        ["十", "tsa̍p", "ten"],
+        ["六", "la̍k", "six"],
+        ["石", "tsio̍h", "stone"],
+        ["鹿", "lo̍k", "deer"]
+      ]
+    }
   ],
   "sandhi": [
-    { "from": 5, "to": 7, "pair": [["頭", "thâu", "head"], ["頭家", "thâu-ke", "boss"]], "note": "In northern Taiwan it often goes to 3 instead." },
-    { "from": 7, "to": 3, "pair": [["雨", "hōo", "rain"], ["雨傘", "hōo-suànn", "umbrella"]] },
-    { "from": 3, "to": 2, "pair": [["喙", "tshuì", "mouth"], ["喙齒", "tshuì-khí", "tooth"]] },
-    { "from": 2, "to": 1, "pair": [["火", "hué", "fire"], ["火車", "hué-tshia", "train"]] },
-    { "from": 1, "to": 7, "pair": [["風", "hong", "wind"], ["風颱", "hong-thai", "typhoon"]] },
-    { "from": 8, "to": 3, "pair": [["食", "tsia̍h", "to eat"], ["食飽", "tsia̍h-pá", "to have eaten"]], "note": "Ending in -h. With -p, -t or -k it becomes a low stop, like 4." },
-    { "from": 4, "to": 8, "pair": [["出", "tshut", "to go out"], ["出門", "tshut-mn̂g", "to leave the house"]], "note": "Ending in -p, -t or -k. With -h it becomes 2." }
+    {"from": 1, "to": 7, "pair": [["風", "hong", "wind"], ["風颱", "hong-thai", "typhoon"]]},
+    {
+      "from": 2,
+      "to": 5,
+      "pair": [["火", "hué", "fire"], ["火車", "hué-tshia", "train"]],
+      "note": "In Taiwan it goes to 1 instead, so the recording of the longer word sounds different."
+    },
+    {"from": 3, "to": 2, "pair": [["喙", "tshuì", "mouth"], ["喙齒", "tshuì-khí", "tooth"]]},
+    {
+      "from": 4,
+      "to": 2,
+      "pair": [["出", "tshut", "to go out"], ["出門", "tshut-mn̂g", "to leave the house"]],
+      "note": "Same fall as 2, but still cut short."
+    },
+    {
+      "from": 5,
+      "to": 3,
+      "pair": [["頭", "thâu", "head"], ["頭家", "thâu-ke", "boss"]],
+      "note": "In most of Taiwan it goes to 7 instead, so the recording of the longer word sounds different."
+    },
+    {"from": 7, "to": 3, "pair": [["雨", "hōo", "rain"], ["雨傘", "hōo-suànn", "umbrella"]]},
+    {
+      "from": 8,
+      "to": 3,
+      "pair": [["食", "tsia̍h", "to eat"], ["食飽", "tsia̍h-pá", "to have eaten"]],
+      "note": "Same dip as 3, but still cut short."
+    }
   ],
-  "mnemonic": [["衫", "sann", "top"], ["短", "té", "short"], ["褲", "khòo", "trousers"], ["闊", "khuah", "wide"], ["人", "lâng", "person"], ["矮", "é", "short"], ["鼻", "phīnn", "nose"], ["直", "ti̍t", "straight"]]
+  "mnemonic": [
+    ["衫", "sann", "top"],
+    ["短", "té", "short"],
+    ["褲", "khòo", "trousers"],
+    ["闊", "khuah", "wide"],
+    ["人", "lâng", "person"],
+    ["矮", "é", "short"],
+    ["鼻", "phīnn", "nose"],
+    ["直", "ti̍t", "straight"]
+  ]
 }

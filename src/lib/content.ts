@@ -5,15 +5,15 @@ export interface Item {
   h: string; // Han characters
   t: string; // Tâi-lô romanisation
   en: string;
-  alt?: string[];
+  alt?: string[]; // other Singapore pronunciations
   note?: string;
-  local?: boolean; // regional word with no recording
+  tw?: { id: string; h: string; t: string }; // what Taiwan says instead, with its recording
 }
 export interface Unit {
   id: string; level: number; title: string; hanji: string;
   words: Item[]; sentences: Item[];
   tips: { title: string; body: string }[];
-  region?: string;
+  taiwan?: string; // how Taiwan differs
 }
 export interface Line extends Item { who: number; open?: boolean; cue?: string }
 export interface Dialogue { id: string; level: number; title: string; scene: string; roles: string[]; lines: Line[] }
@@ -22,10 +22,11 @@ export interface Sandhi { from: number; to: number; pair: Item[]; note?: string 
 interface Content {
   levels: { id: number; name: string; blurb: string }[];
   units: Unit[]; dialogues: Dialogue[]; tones: ToneInfo[]; sandhi: Sandhi[]; mnemonic: Item[];
+  local: Record<string, string>; // item id → file type, for recordings by a Singapore speaker
 }
 
 export const content = raw as Content;
-export const { levels, units, dialogues, tones, sandhi, mnemonic } = content;
+export const { levels, units, dialogues, tones, sandhi, mnemonic, local } = content;
 
 export const unitById = new Map(units.map((u) => [u.id, u]));
 
@@ -40,5 +41,10 @@ for (const u of units)
     if (!homeUnit.has(i.id)) homeUnit.set(i.id, u);
   }
 
-export const hasAudio = (i: { id: string }) => /^[ws]/.test(i.id);
-export const audioUrl = (id: string) => `/audio/${id}.mp3`;
+/** Dictionary items (w…, s…) come with a Taiwanese recording. A Singapore one replaces it. */
+export const isLocal = (id: string) => id in local;
+export const hasAudio = (i: { id: string }) => isLocal(i.id) || /^[ws]/.test(i.id);
+export const audioUrl = (id: string) => (isLocal(id) ? `/audio/sg/${id}.${local[id]}` : `/audio/${id}.mp3`);
+
+/** The clip to play for a line of conversation: its own, or else the Taiwanese version. */
+export const clipOf = (i: Item) => (hasAudio(i) ? i.id : i.tw?.id);

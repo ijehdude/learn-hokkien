@@ -1,11 +1,12 @@
 import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { cardsOf, content, dialogues, hasAudio, homeUnit, itemById, sandhi, tones, units } from "../src/lib/content";
+import { audioUrl, cardsOf, clipOf, content, dialogues, hasAudio, homeUnit, itemById, sandhi, tones, units } from "../src/lib/content";
 import { movement, trackPitch } from "../src/lib/pitch";
-import { buildSession, optionsFor, tilesOf } from "../src/lib/session";
+import { buildSession, dueItems, optionsFor, tilesOf } from "../src/lib/session";
 import { DAY, type Card, WAITS, grade } from "../src/lib/srs";
 import { liveStreak, nextStreak } from "../src/lib/store";
-import { changeTone, parseWord, searchKey, stripTones, toNumbers, toneOf } from "../src/lib/tones";
+import { changeTone, changesDifferentlyInTaiwan, parseWord, searchKey, shapeOf, stripTones, toNumbers, toneOf } from "../src/lib/tones";
+import { DAILY } from "../src/pages/Learn";
 
 const spoken = (w: string) => parseWord(w).map((s) => s.spoken);
 
@@ -18,17 +19,18 @@ describe("tones", () => {
     expect(toNumbers("Lí tsia̍h-pá--buē?")).toBe("Li2 tsiah8-pa2--bue7?");
     expect(searchKey("Tsia̍h-pn̄g!")).toBe("tsiahpng");
   });
-  it("changes every syllable but the last", () => {
+  it("changes every syllable but the last, the Singapore way", () => {
     expect(spoken("tsia̍h-pn̄g")).toEqual([3, 7]);
-    expect(spoken("hué-tshia")).toEqual([1, 1]);
-    expect(spoken("tshut-mn̂g")).toEqual([8, 5]);
-    expect(spoken("sé-sin-khu")).toEqual([1, 7, 1]);
+    expect(spoken("hué-tshia")).toEqual([5, 1]);
+    expect(spoken("thâu-ke")).toEqual([3, 1]);
+    expect(spoken("tshut-mn̂g")).toEqual([2, 5]);
+    expect(spoken("sé-sin-khu")).toEqual([5, 7, 1]);
   });
-  it("applies the second step before -á", () => {
-    expect(spoken("gín-á")).toEqual([1, 2]);
-    expect(spoken("tshiū-á")).toEqual([7, 2]);
-    expect(spoken("io̍h-á")).toEqual([7, 2]);
-    expect(spoken("toh-á")).toEqual([1, 2]);
+  it("keeps stopped syllables short after a change", () => {
+    expect(parseWord("tsia̍h-pn̄g").map((s) => !!shapeOf(s).short)).toEqual([true, false]);
+  });
+  it("knows which words change differently in Taiwan", () => {
+    expect(["hué-tshia", "thâu-ke", "tsia̍h-pn̄g", "ko-pi", "lâng", "tńg--khì"].map(changesDifferentlyInTaiwan)).toEqual([true, true, false, false, false, false]);
   });
   it("keeps the main tone before a neutral syllable", () => expect(spoken("tńg--khì")).toEqual([2, 0]));
 });
@@ -36,16 +38,32 @@ describe("tones", () => {
 describe("content", () => {
   const all = [...itemById.values(), ...dialogues.flatMap((d) => d.lines), ...tones.flatMap((t) => t.words), ...sandhi.flatMap((s) => s.pair), ...content.mnemonic];
   it("has a recording for everything that claims one, and no strays", () => {
-    const wanted = new Set(all.filter(hasAudio).map((i) => i.id));
-    expect([...wanted].filter((id) => !existsSync(`public/audio/${id}.mp3`))).toEqual([]);
-    expect(readdirSync("public/audio").filter((f) => !wanted.has(f.replace(".mp3", "")))).toEqual([]);
+    const ids = [...all.filter(hasAudio).map((i) => i.id), ...all.flatMap((i) => i.tw?.id ?? [])];
+    expect(ids.filter((id) => !existsSync(`public${audioUrl(id)}`))).toEqual([]);
+    const used = new Set(ids);
+    // A dictionary clip may stay beside the Singapore recording that replaces it.
+    expect(readdirSync("public/audio").filter((f) => f !== "sg" && !used.has(f.replace(".mp3", "")))).toEqual([]);
   });
   it("has spelling and meaning for every item", () => {
     for (const i of all) expect(i.h && i.t && i.en, i.id).toBeTruthy();
     for (const i of itemById.values()) expect(homeUnit.has(i.id)).toBe(true);
   });
-  it("only marks regional words as unrecorded", () => {
-    for (const i of itemById.values()) expect(hasAudio(i), i.id).toBe(!i.local);
+  it("gives every item its own id", () => {
+    const seen = new Map<string, string>();
+    for (const i of all) if (!("open" in i)) expect(seen.set(i.id, seen.get(i.id) ?? i.h + i.t).get(i.id), i.id).toBe(i.h + i.t);
+  });
+  it("never passes off a Taiwanese recording as the Singapore form", () => {
+    const pairs = all.filter((i) => i.tw);
+    expect(pairs.length).toBeGreaterThan(40);
+    for (const i of pairs) {
+      expect(i.id).toMatch(/^[xp]-/);
+      expect(i.tw!.t).not.toBe(i.t);
+      expect(hasAudio(i.tw!)).toBe(true);
+      expect(clipOf(i)).toBe(hasAudio(i) ? i.id : i.tw!.id);
+    }
+  });
+  it("has a recording for each phrase of the day", () => {
+    for (const id of DAILY) expect(itemById.has(id) && hasAudio({ id }), id).toBe(true);
   });
   it("teaches each tone with words of that tone", () => {
     for (const t of tones) for (const w of t.words) expect(toneOf(w.t), w.t).toBe(t.n);
@@ -55,7 +73,7 @@ describe("content", () => {
       const [alone, together] = s.pair;
       expect(toneOf(alone.t)).toBe(s.from);
       expect(parseWord(together.t)[0].spoken).toBe(s.to);
-      expect(changeTone(s.from as 1, stripTones(alone.t))).toBe(s.to);
+      expect(changeTone(s.from as 1)).toBe(s.to);
     }
   });
 });
@@ -90,6 +108,10 @@ describe("lessons", () => {
 });
 
 describe("review schedule", () => {
+  it("skips cards for words that have left the lessons", () => {
+    const c = { box: 1, due: 0, seen: 1, missed: 0 };
+    expect(dueItems({ gone: c, "w26865": c }, 1).map((i) => i.id)).toEqual(["w26865"]);
+  });
   it("spaces out successes and resets misses", () => {
     let c = grade(undefined, "good", 0);
     expect(c).toMatchObject({ box: 1, due: DAY });

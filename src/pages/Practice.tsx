@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Hokkien, Roman } from "../components/Hokkien";
 import { Icon } from "../components/Icon";
+import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
 import { Speak } from "../components/Speak";
 import { autoplay } from "../lib/audio";
@@ -92,7 +93,7 @@ function Step({ ex, onAnswer, onNext }: { ex: Exercise; onAnswer: (right: boolea
           <Hokkien item={item} />
           <p className="card-en">{item.en}</p>
           {item.note && <p className="hint">{item.note}</p>}
-          {ex.kind === "meet" && <Play item={item} big />}
+          {ex.kind === "meet" && <><Play item={item} big /><InTaiwan item={item} /></>}
         </div>
         {ex.kind === "speak" && <Speak item={item} />}
         <Continue label={ex.kind === "speak" ? "Done" : "Got it"} onNext={onNext} />
@@ -122,7 +123,7 @@ function Verdict({ right, item, onNext }: { right: boolean; item: Item; onNext: 
         <strong><Icon name={right ? "check" : "cross"} />{right ? "Correct" : "Not quite"}</strong>
         {!right && <p>We'll ask this one again at the end.</p>}
       </div>
-      <div className="verdict-item"><Play item={item} /><div><Hokkien item={item} /><p className="item-en">{item.en}</p></div></div>
+      <div className="verdict-item">{hasAudio(item) && <Play item={item} />}<div><Hokkien item={item} /><p className="item-en">{item.en}</p><InTaiwan item={item} /></div></div>
       <Continue onNext={onNext} />
     </div>
   );
@@ -180,13 +181,13 @@ function Build({ ex, onAnswer, onNext }: { ex: Extract<Exercise, { kind: "build"
     const ok = placed.map((i) => tiles[i]).join(" ") === goal;
     setRight(ok);
     onAnswer(ok);
-    autoplay(item.id);
+    if (hasAudio(item)) autoplay(item.id);
   }
   return (
     <>
       <div className="card">
         <p className="card-en card-en-big">{item.en}</p>
-        <Play item={item} label="Hear it" />
+        {hasAudio(item) && <Play item={item} label="Hear it" />}
       </div>
       <div className="slots" aria-label="Your sentence" role="group">
         {placed.length === 0 && <p className="hint">Tap the words below in order.</p>}

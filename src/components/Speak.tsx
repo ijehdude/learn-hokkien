@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { playUrl, stop as stopAudio, usePlaying } from "../lib/audio";
-import { type Item, audioUrl, hasAudio } from "../lib/content";
+import { type Item, audioUrl, hasAudio, isLocal } from "../lib/content";
 import { type Contour, contourOf, movement } from "../lib/pitch";
 import { useRecorder } from "../lib/recorder";
 import { Icon } from "./Icon";
@@ -15,14 +15,14 @@ function paths(c: Contour, span: number) {
     `${i ? "L" : "M"}${(PAD + p.x * (W - 2 * PAD)).toFixed(1)} ${(H / 2 - (p.y / span) * (H / 2 - PAD)).toFixed(1)}`).join(""));
 }
 
-function PitchChart({ native, mine }: { native: Contour; mine: Contour }) {
+function PitchChart({ native, mine, who }: { native: Contour; mine: Contour; who: string }) {
   const span = Math.max(5, ...[...native.flat(), ...mine.flat()].map((p) => Math.abs(p.y)));
   const a = movement(native);
   const b = movement(mine);
   return (
     <figure className="pitch">
       <figcaption>
-        <span className="key key-native">Native speaker</span>
+        <span className="key key-native">{who} speaker</span>
         <span className="key key-mine">You</span>
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img"
@@ -80,7 +80,7 @@ export function Speak({ item, hideNative }: { item: Item; hideNative?: boolean }
         {error && <p className="problem">{error}</p>}
         {note && <p className="hint">{note}</p>}
       </div>
-      {pair && !hideNative && <PitchChart {...pair} />}
+      {pair && !hideNative && <PitchChart {...pair} who={isLocal(item.id) ? "Singapore" : "Taiwanese"} />}
     </div>
   );
 }

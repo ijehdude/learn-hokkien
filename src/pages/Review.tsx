@@ -1,26 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Hokkien } from "../components/Hokkien";
+import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
 import { autoplay } from "../lib/audio";
-import { type Item, hasAudio, itemById } from "../lib/content";
-import { type Grade, describeWait, grade, isDue } from "../lib/srs";
+import { hasAudio } from "../lib/content";
+import { dueItems } from "../lib/session";
+import { type Grade, describeWait, grade } from "../lib/srs";
 import { getState, gradeCard, useStore } from "../lib/store";
 import { useTitle } from "../lib/useTitle";
 
 const LIMIT = 20;
 const GRADES: { g: Grade; label: string }[] = [{ g: "again", label: "Forgot" }, { g: "good", label: "Got it" }, { g: "easy", label: "Easy" }];
 
-const dueItems = (): Item[] => {
-  const now = Date.now();
-  return Object.entries(getState().cards).filter(([id, c]) => itemById.has(id) && isDue(c, now))
-    .sort((a, b) => a[1].due - b[1].due).slice(0, LIMIT).map(([id]) => itemById.get(id)!);
-};
+const nextCards = () => dueItems(getState().cards).slice(0, LIMIT);
 
 export function Review() {
   useTitle("Review");
   const cards = useStore((s) => s.cards);
-  const [queue, setQueue] = useState(dueItems);
+  const [queue, setQueue] = useState(nextCards);
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
   const item = queue[at];
@@ -50,7 +48,7 @@ export function Review() {
 
   if (!item) {
     const all = Object.values(cards);
-    const more = dueItems();
+    const more = nextCards();
     const soonest = all.length ? Math.min(...all.map((c) => c.due)) - Date.now() : 0;
     return (
       <section className="empty">
@@ -73,7 +71,7 @@ export function Review() {
       <h1 className="ask">{recall ? "How do you say this?" : "What does this mean?"}</h1>
       <div className="card" key={at}>
         {recall && !open ? <p className="card-en card-en-big">{item.en}</p> : <><Hokkien item={item} />{hasAudio(item) && <Play item={item} big />}</>}
-        {open && <div role="status"><p className="card-en">{item.en}</p>{item.note && <p className="hint">{item.note}</p>}</div>}
+        {open && <div role="status"><p className="card-en">{item.en}</p>{item.note && <p className="hint">{item.note}</p>}<InTaiwan item={item} /></div>}
       </div>
       <div className="foot">
         {open ? <div className="grades">{GRADES.map(({ g, label }) => (

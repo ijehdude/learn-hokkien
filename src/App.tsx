@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Icon, type IconName } from "./components/Icon";
 import { stop } from "./lib/audio";
-import { isDue } from "./lib/srs";
+import { dueItems } from "./lib/session";
 import { useStore } from "./lib/store";
 import { Dialogue } from "./pages/Dialogue";
 import { Learn } from "./pages/Learn";
@@ -35,7 +35,7 @@ function NotFound() {
 
 export function App() {
   const { pathname } = useLocation();
-  const due = useStore((s) => Object.values(s.cards).filter((c) => isDue(c, Date.now())).length);
+  const due = useStore((s) => dueItems(s.cards).length);
   useEffect(() => {
     stop();
     window.scrollTo(0, 0);

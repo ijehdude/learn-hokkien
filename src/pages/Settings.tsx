@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Hokkien } from "../components/Hokkien";
 import { Play } from "../components/Play";
-import { units } from "../lib/content";
+import { itemById, units } from "../lib/content";
 import { type Settings as S, changeSettings, resetProgress, useStore } from "../lib/store";
 import { useTitle } from "../lib/useTitle";
 
@@ -20,7 +20,7 @@ export function Settings() {
   const roman = useStore((s) => s.settings.roman);
   const [asking, setAsking] = useState(false);
   const [cleared, setCleared] = useState(false);
-  const sample = units[4].words.find((w) => w.t === "kué-tsí") ?? units[4].words[0];
+  const sample = itemById.get("w4196") ?? units[0].words[0];
   return (
     <>
       <header className="page-head"><h1>Settings</h1></header>
@@ -47,7 +47,8 @@ export function Settings() {
 
       <section className="credits">
         <h2>Where the Hokkien comes from</h2>
-        <p>Recordings, spellings and example sentences are from the <a href="https://sutian.moe.edu.tw/">Dictionary of Frequently-Used Taiwanese Taigi</a> by Taiwan's Ministry of Education (教育部《臺灣台語常用詞辭典》), used unaltered under <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a>. English meanings, lessons and notes were written for this app and aren't endorsed by the Ministry.</p>
+        <p>Lessons teach Singapore Hokkien, based on published descriptions of how it differs from other varieties. If your family says something differently, trust them.</p>
+        <p>Recordings, and the sentences that have one, are from the <a href="https://sutian.moe.edu.tw/">Dictionary of Frequently-Used Taiwanese Taigi</a> by Taiwan's Ministry of Education (教育部《臺灣台語常用詞辭典》), used unaltered under <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a>. English meanings, lessons and notes were written for this app and aren't endorsed by the Ministry.</p>
         <p>Typefaces: Huninn, Andika and Gabarito, all under the SIL Open Font License.</p>
       </section>
     </>
