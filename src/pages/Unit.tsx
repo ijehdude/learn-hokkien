@@ -1,8 +1,8 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Hokkien, Rich } from "../components/Hokkien";
 import { Icon } from "../components/Icon";
-import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
+import { ToneWarning } from "../components/ToneWarning";
 import { type Item, cardsOf, unitById } from "../lib/content";
 import { KNOWN_BOX } from "../lib/srs";
 import { useStore } from "../lib/store";
@@ -20,7 +20,7 @@ export function ItemRow({ item, showState = true }: { item: Item; showState?: bo
         <p className="item-en">{item.en}</p>
         {item.note && <p className="hint">{item.note}</p>}
         {item.alt && <p className="hint">Also said <span className="tl" lang="nan-Latn">{item.alt.join(", ")}</span></p>}
-        <InTaiwan item={item} />
+        <ToneWarning item={item} />
       </div>
       {showState && state && <span className={`state state-${state.toLowerCase()}`}>{state}</span>}
     </li>
@@ -51,7 +51,6 @@ export function Unit() {
       </section>
       {unit.words.length > 0 && <section><h2>Words</h2><ul className="items items-grid">{unit.words.map((w) => <ItemRow key={w.id} item={w} />)}</ul></section>}
       {unit.sentences.length > 0 && <section><h2>{unit.words.length ? "Sentences" : "Sayings"}</h2><ul className="items">{unit.sentences.map((s) => <ItemRow key={s.id} item={s} />)}</ul></section>}
-      {unit.taiwan && <aside className="region"><h2>If you're talking to someone from Taiwan</h2><p><Rich text={unit.taiwan} /></p></aside>}
     </article>
   );
 }

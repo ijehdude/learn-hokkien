@@ -7,13 +7,11 @@ export interface Item {
   en: string;
   alt?: string[]; // other Singapore pronunciations
   note?: string;
-  tw?: { id: string; h: string; t: string }; // what Taiwan says instead, with its recording
 }
 export interface Unit {
   id: string; level: number; title: string; hanji: string;
   words: Item[]; sentences: Item[];
   tips: { title: string; body: string }[];
-  taiwan?: string; // how Taiwan differs
 }
 export interface Line extends Item { who: number; open?: boolean; cue?: string }
 export interface Dialogue { id: string; level: number; title: string; scene: string; roles: string[]; lines: Line[] }
@@ -45,6 +43,3 @@ for (const u of units)
 export const isLocal = (id: string) => id in local;
 export const hasAudio = (i: { id: string }) => isLocal(i.id) || /^[ws]/.test(i.id);
 export const audioUrl = (id: string) => (isLocal(id) ? `/audio/sg/${id}.${local[id]}` : `/audio/${id}.mp3`);
-
-/** The clip to play for a line of conversation: its own, or else the Taiwanese version. */
-export const clipOf = (i: Item) => (hasAudio(i) ? i.id : i.tw?.id);

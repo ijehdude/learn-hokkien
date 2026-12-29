@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Hokkien, Roman } from "../components/Hokkien";
 import { Icon } from "../components/Icon";
-import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
 import { Speak } from "../components/Speak";
+import { ToneWarning } from "../components/ToneWarning";
 import { autoplay } from "../lib/audio";
 import { type Item, hasAudio, unitById } from "../lib/content";
 import { type Exercise, buildSession, shuffle, tilesOf } from "../lib/session";
@@ -93,7 +93,7 @@ function Step({ ex, onAnswer, onNext }: { ex: Exercise; onAnswer: (right: boolea
           <Hokkien item={item} />
           <p className="card-en">{item.en}</p>
           {item.note && <p className="hint">{item.note}</p>}
-          {ex.kind === "meet" && <><Play item={item} big /><InTaiwan item={item} /></>}
+          {ex.kind === "meet" && <><Play item={item} big /><ToneWarning item={item} /></>}
         </div>
         {ex.kind === "speak" && <Speak item={item} />}
         <Continue label={ex.kind === "speak" ? "Done" : "Got it"} onNext={onNext} />
@@ -123,7 +123,7 @@ function Verdict({ right, item, onNext }: { right: boolean; item: Item; onNext: 
         <strong><Icon name={right ? "check" : "cross"} />{right ? "Correct" : "Not quite"}</strong>
         {!right && <p>We'll ask this one again at the end.</p>}
       </div>
-      <div className="verdict-item">{hasAudio(item) && <Play item={item} />}<div><Hokkien item={item} /><p className="item-en">{item.en}</p><InTaiwan item={item} /></div></div>
+      <div className="verdict-item">{hasAudio(item) && <Play item={item} />}<div><Hokkien item={item} /><p className="item-en">{item.en}</p><ToneWarning item={item} /></div></div>
       <Continue onNext={onNext} />
     </div>
   );

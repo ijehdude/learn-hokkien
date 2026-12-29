@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { audioUrl, cardsOf, clipOf, content, dialogues, hasAudio, homeUnit, itemById, sandhi, tones, units } from "../src/lib/content";
+import { audioUrl, cardsOf, content, dialogues, hasAudio, homeUnit, itemById, sandhi, tones, units } from "../src/lib/content";
 import { movement, trackPitch } from "../src/lib/pitch";
 import { buildSession, dueItems, optionsFor, tilesOf } from "../src/lib/session";
 import { DAY, type Card, WAITS, grade } from "../src/lib/srs";
@@ -38,7 +38,7 @@ describe("tones", () => {
 describe("content", () => {
   const all = [...itemById.values(), ...dialogues.flatMap((d) => d.lines), ...tones.flatMap((t) => t.words), ...sandhi.flatMap((s) => s.pair), ...content.mnemonic];
   it("has a recording for everything that claims one, and no strays", () => {
-    const ids = [...all.filter(hasAudio).map((i) => i.id), ...all.flatMap((i) => i.tw?.id ?? [])];
+    const ids = all.filter(hasAudio).map((i) => i.id);
     expect(ids.filter((id) => !existsSync(`public${audioUrl(id)}`))).toEqual([]);
     const used = new Set(ids);
     // A dictionary clip may stay beside the Singapore recording that replaces it.
@@ -52,15 +52,8 @@ describe("content", () => {
     const seen = new Map<string, string>();
     for (const i of all) if (!("open" in i)) expect(seen.set(i.id, seen.get(i.id) ?? i.h + i.t).get(i.id), i.id).toBe(i.h + i.t);
   });
-  it("never passes off a Taiwanese recording as the Singapore form", () => {
-    const pairs = all.filter((i) => i.tw);
-    expect(pairs.length).toBeGreaterThan(40);
-    for (const i of pairs) {
-      expect(i.id).toMatch(/^[xp]-/);
-      expect(i.tw!.t).not.toBe(i.t);
-      expect(hasAudio(i.tw!)).toBe(true);
-      expect(clipOf(i)).toBe(hasAudio(i) ? i.id : i.tw!.id);
-    }
+  it("shows Singapore wording only", () => {
+    for (const x of [...all, ...units]) expect(Object.keys(x).filter((k) => k === "tw" || k === "taiwan")).toEqual([]);
   });
   it("has a recording for each phrase of the day", () => {
     for (const id of DAILY) expect(itemById.has(id) && hasAudio({ id }), id).toBe(true);

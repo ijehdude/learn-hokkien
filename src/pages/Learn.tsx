@@ -39,7 +39,7 @@ export function Learn() {
       </section>
 
       {!started && (
-        <p className="lead">Learn the Hokkien people speak in Singapore. The recordings are native speakers from Taiwan, so the app points out where they differ. Start anywhere: nothing is locked.</p>
+        <p className="lead">Learn the Hokkien people speak in Singapore. The recordings are by speakers from Taiwan, used where the words are the same. Start anywhere: nothing is locked.</p>
       )}
       <nav className="levels" aria-label="Levels">
         {levels.map((l) => <a key={l.id} href={`#level-${l.id}`}>{l.name}</a>)}

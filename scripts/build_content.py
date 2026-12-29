@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Join content/curriculum.json with its recordings.
 
-The lessons teach Singapore Hokkien. The recordings come from Taiwan's MOE
-Taiwanese dictionary, so each entry in the curriculum is one of these:
+The lessons teach Singapore Hokkien only. The recordings come from Taiwan's MOE
+Taiwanese dictionary, so they are used only where the wording is the same in both.
+Each entry in the curriculum is one of these:
 
-  ["食", "tsia̍h", "to eat"]                      same in both, spelling checked, recorded
-  ["八", "peh", "eight", {"sg": ["八", "pueh"]}]  Singapore form, with the recorded
-                                                 Taiwanese form kept beside it
-  ["鐳", "lui", "money", "local"]                Singapore only, no recording
-  ["1653-2-1", "Have you eaten?"]                a recorded dictionary sentence
-  {"h": …, "t": …, "en": …, "tw": "2868-1-1"}    a Singapore sentence; "tw" is an
-                                                 optional recorded Taiwanese version
+  ["食", "tsia̍h", "to eat"]          same in both, spelling checked, recorded
+  ["鐳", "lui", "money", "local"]    said differently in Singapore, no recording
+  ["1653-2-1", "Have you eaten?"]    a recorded dictionary sentence
+  {"h": …, "t": …, "en": …}          a Singapore sentence, no recording
 
 On a word, {"alt": […]} lists other Singapore pronunciations and {"id": "…"} tells
 apart two words that sound the same. Dictionary lookups that do not match stop
@@ -183,9 +181,6 @@ def main():
             out = {"id": f"x-{slug(tl)}", "h": hanji, "t": nfc(tl)}
         else:
             out = recorded(hanji, tl)
-            if out and "sg" in extra:
-                sg_hanji, sg_tl = extra["sg"]
-                out = {"id": f"x-{slug(sg_tl)}", "h": sg_hanji, "t": nfc(sg_tl), "tw": out}
         if out:
             out["en"] = en
             out["id"] = extra.get("id", out["id"])
@@ -205,14 +200,11 @@ def main():
         if isinstance(src, str):
             out = example(src)
             return out and {**out, "en": en}
-        out = {"id": f"p-{slug(src['t'])}", "h": src["h"], "t": nfc(src["t"]), "en": en}
-        if "tw" in src and (tw := example(src["tw"])):
-            out["tw"] = tw
-        return out
+        return {"id": f"p-{slug(src['t'])}", "h": src["h"], "t": nfc(src["t"]), "en": en}
 
     units = []
     for u in cur["units"]:
-        out = {k: u[k] for k in ("id", "level", "title", "hanji", "tips", "taiwan") if k in u}
+        out = {k: u[k] for k in ("id", "level", "title", "hanji", "tips")}
         out["words"] = [w for w in map(word, u["words"]) if w]
         out["sentences"] = [s for s in (
             sentence(x, x["en"]) if isinstance(x, dict) else sentence(*x) for x in u["sentences"]) if s]

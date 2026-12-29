@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Hokkien } from "../components/Hokkien";
-import { InTaiwan } from "../components/InTaiwan";
 import { Play } from "../components/Play";
+import { ToneWarning } from "../components/ToneWarning";
 import { autoplay } from "../lib/audio";
 import { hasAudio } from "../lib/content";
 import { dueItems } from "../lib/session";
@@ -71,7 +71,7 @@ export function Review() {
       <h1 className="ask">{recall ? "How do you say this?" : "What does this mean?"}</h1>
       <div className="card" key={at}>
         {recall && !open ? <p className="card-en card-en-big">{item.en}</p> : <><Hokkien item={item} />{hasAudio(item) && <Play item={item} big />}</>}
-        {open && <div role="status"><p className="card-en">{item.en}</p>{item.note && <p className="hint">{item.note}</p>}<InTaiwan item={item} /></div>}
+        {open && <div role="status"><p className="card-en">{item.en}</p>{item.note && <p className="hint">{item.note}</p>}<ToneWarning item={item} /></div>}
       </div>
       <div className="foot">
         {open ? <div className="grades">{GRADES.map(({ g, label }) => (

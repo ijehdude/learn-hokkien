@@ -8,7 +8,7 @@ A web app for learning to speak Singapore Hokkien, from first greetings to prove
 - **Review**: spaced repetition for everything you've practised
 - **Words**: search in English, romanisation (tone marks optional) or characters
 
-Lessons teach the words, sounds and tone changes used in Singapore, written in Tâi-lô romanisation. The recordings are from Taiwan, because that's the only openly licensed set we found. Where Taiwan says something differently, the app shows both forms, and anything without a recording says so.
+Lessons teach the words, sounds and tone changes used in Singapore, written in Tâi-lô romanisation. The recordings are from Taiwan, because that's the only openly licensed set we found. They're used only where the wording is the same in Singapore. Some of those words have Taiwan's tones, and the app warns you on each one. Anything without a recording says so.
 
 Progress is kept in the browser. There is no account and no server, and voice recordings never leave the device.
 

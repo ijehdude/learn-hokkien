@@ -37,7 +37,6 @@
      "body": "This is the \"liao\" in Singlish. Put it at the end to say something has happened or changed. `--buē` at the end asks \"or not yet?\"."
     }
    ],
-   "taiwan": "`To-siā` is the usual thank you, and `--ah` does the job of `liáu`: `Guá tsia̍h-pá--ah`.",
    "words": [
     {
      "id": "w14597",
@@ -126,23 +125,13 @@
      "id": "p-tsia-h-pa2-liau2",
      "h": "食飽了。",
      "t": "Tsia̍h-pá liáu.",
-     "en": "Yes, I've eaten.",
-     "tw": {
-      "id": "s3336-1-1",
-      "h": "我食飽矣。",
-      "t": "Guá tsia̍h-pá--ah."
-     }
+     "en": "Yes, I've eaten."
     },
     {
      "id": "p-kam2-sia7-li2",
      "h": "感謝你。",
      "t": "Kám-siā--lí.",
-     "en": "Thank you.",
-     "tw": {
-      "id": "s2415-1-1",
-      "h": "多謝你！",
-      "t": "To-siā--lí!"
-     }
+     "en": "Thank you."
     },
     {
      "id": "s1383-3-1",
@@ -173,7 +162,6 @@
      "body": "`buē-tá-hān` is half Hokkien, half Malay: `buē` (cannot) plus tahan (endure). Singapore Hokkien is full of these."
     }
    ],
-   "taiwan": "Most of these work in Taiwan too, but not the Malay ones, and nobody there will know `tok-kong`.",
    "words": [
     {
      "id": "x-kiann-su",
@@ -302,7 +290,6 @@
      "body": "`guá-lâng` is \"we\", `i-lâng` is \"they\". Use `lán` when you mean the person you're talking to as well."
     }
    ],
-   "taiwan": "Taiwan has single words for these: `guán` for \"we\", `lín` for \"you\" and `in` for \"they\".",
    "words": [
     {
      "id": "w3139",
@@ -389,12 +376,7 @@
      "id": "p-li2-kio3-sim2-mih-mia5",
      "h": "你叫甚物名？",
      "t": "Lí kiò sím-mih miâ?",
-     "en": "What's your name?",
-     "tw": {
-      "id": "s1402-5-1",
-      "h": "你叫啥物名？",
-      "t": "Lí kiò siánn-mih miâ?"
-     }
+     "en": "What's your name?"
     },
     {
      "id": "s2047-1-1",
@@ -437,7 +419,6 @@
      "body": "Singapore reads them out with everyday numbers. 9844 is `káu pueh sì sì`."
     }
    ],
-   "taiwan": "Eight is `peh` in most of Taiwan, and phone numbers use a separate set of formal readings.",
    "words": [
     {
      "id": "w1",
@@ -488,11 +469,6 @@
      "id": "x-pueh",
      "h": "八",
      "t": "pueh",
-     "tw": {
-      "id": "w49",
-      "h": "八",
-      "t": "peh"
-     },
      "en": "eight"
     },
     {
@@ -555,23 +531,13 @@
      "id": "p-li2-kin-ni5-kui2-hue3",
      "h": "你今年幾歲？",
      "t": "Lí kin-nî kuí huè?",
-     "en": "How old are you this year?",
-     "tw": {
-      "id": "s320-1-1",
-      "h": "恁小弟今年幾歲矣？",
-      "t": "Lín sió-tī kin-nî kuí huè--ah?"
-     }
+     "en": "How old are you this year?"
     },
     {
      "id": "p-li2-e5-tian7-ue7-kui2-ho7",
      "h": "你的電話幾號？",
      "t": "Lí ê tiān-uē kuí hō?",
-     "en": "What's your phone number?",
-     "tw": {
-      "id": "s8688-4-1",
-      "h": "你電話幾番？",
-      "t": "Lí tiān-uē kuí huan?"
-     }
+     "en": "What's your phone number?"
     }
    ]
   },
@@ -590,7 +556,6 @@
      "body": "There's no plain word for \"brother\". You pick `a-hiann` or `sió-tī` every time."
     }
    ],
-   "taiwan": "Child is `gín-á`, and dad is `a-pah`.",
    "words": [
     {
      "id": "w4508",
@@ -608,11 +573,6 @@
      "id": "x-a-pa5",
      "h": "阿爸",
      "t": "a-pâ",
-     "tw": {
-      "id": "w4558",
-      "h": "阿爸",
-      "t": "a-pah"
-     },
      "en": "dad"
     },
     {
@@ -667,11 +627,6 @@
      "id": "x-gin2-na2",
      "h": "囡仔",
      "t": "gín-ná",
-     "tw": {
-      "id": "w2142",
-      "h": "囡仔",
-      "t": "gín-á"
-     },
      "en": "child"
     }
    ],
@@ -723,7 +678,6 @@
      "body": "The Hokkien word `tê` left from Amoy on Dutch ships and became \"tea\"."
     }
    ],
-   "taiwan": "Taiwan asks `Lí beh tsia̍h--bô?` instead. There, `ài` means \"love\" or \"must\". Coffee is `ka-pi`.",
    "words": [
     {
      "id": "w5570",
@@ -807,11 +761,6 @@
      "id": "x-ko-pi",
      "h": "咖啡",
      "t": "ko-pi",
-     "tw": {
-      "id": "w3728",
-      "h": "咖啡",
-      "t": "ka-pi"
-     },
      "en": "coffee"
     },
     {
@@ -862,12 +811,7 @@
      "id": "p-ai3-lim-ko-pi-ia-h-si7-te5",
      "h": "愛啉咖啡抑是茶？",
      "t": "Ài lim ko-pi ia̍h-sī tê?",
-     "en": "Do you want coffee or tea?",
-     "tw": {
-      "id": "s3236-1-1",
-      "h": "你欲啉咖啡抑是欲啉茶？",
-      "t": "Lí beh lim ka-pi ia̍h-sī beh lim tê?"
-     }
+     "en": "Do you want coffee or tea?"
     }
    ]
   },
@@ -886,7 +830,6 @@
      "body": "This is the word English spells \"towkay\". For a woman running the stall, say `thâu-ke-niû`."
     }
    ],
-   "taiwan": "A `ka-pi-tiàm` in Taiwan is a café, not a place for noodles.",
    "words": [
     {
      "id": "x-ko-pi-tiam3",
@@ -1036,7 +979,6 @@
      "body": "`beh` means \"want to\" or \"going to\": `Guá beh khì` is \"I'm going\". `teh` marks something happening right now."
     }
    ],
-   "taiwan": "Singapore squeezes these words. In Taiwan they keep all their syllables: `kin-á-ji̍t` (today), `bîn-á-tsài` (tomorrow). \"Now\" is `tsit-má`.",
    "words": [
     {
      "id": "w7956",
@@ -1048,33 +990,18 @@
      "id": "x-kiann-ji-t",
      "h": "今仔日",
      "t": "kiann-ji̍t",
-     "tw": {
-      "id": "w629",
-      "h": "今仔日",
-      "t": "kin-á-ji̍t"
-     },
      "en": "today"
     },
     {
      "id": "x-mia5-tsai3",
      "h": "明仔載",
      "t": "miâ-tsài",
-     "tw": {
-      "id": "w4208",
-      "h": "明仔載",
-      "t": "bîn-á-tsài"
-     },
      "en": "tomorrow"
     },
     {
      "id": "x-tsa-h-ji-t",
      "h": "昨日",
      "t": "tsa̍h-ji̍t",
-     "tw": {
-      "id": "w5016",
-      "h": "昨昏",
-      "t": "tsa-hng"
-     },
      "en": "yesterday"
     },
     {
@@ -1183,28 +1110,17 @@
      "body": "`Gōo khoo` is five dollars. After a dollar amount, a single digit means tens of cents: `tsi̍t khoo jī` is $1.20."
     }
    ],
-   "taiwan": "Money is `tsînn`, cheap is `sio̍k`, and \"how much\" is `guā-tsē tsînn`. Buy and sell are `bé` and `bē`.",
    "words": [
     {
      "id": "x-bue2",
      "h": "買",
      "t": "bué",
-     "tw": {
-      "id": "w9037",
-      "h": "買",
-      "t": "bé"
-     },
      "en": "to buy"
     },
     {
      "id": "x-bue7",
      "h": "賣",
      "t": "buē",
-     "tw": {
-      "id": "w11390",
-      "h": "賣",
-      "t": "bē"
-     },
      "en": "to sell"
     },
     {
@@ -1259,11 +1175,6 @@
      "id": "x-ue5",
      "h": "鞋",
      "t": "uê",
-     "tw": {
-      "id": "w11531",
-      "h": "鞋",
-      "t": "ê"
-     },
      "en": "shoes"
     },
     {
@@ -1276,11 +1187,6 @@
      "id": "x-sue3",
      "h": "細",
      "t": "suè",
-     "tw": {
-      "id": "w7720",
-      "h": "細",
-      "t": "sè"
-     },
      "en": "small"
     }
    ],
@@ -1289,12 +1195,7 @@
      "id": "p-tsit-e5-kui2-lui",
      "h": "這个幾鐳？",
      "t": "Tsit ê kuí-lui?",
-     "en": "How much is this?",
-     "tw": {
-      "id": "s6910-1-1",
-      "h": "這本冊偌濟錢？",
-      "t": "Tsit pún tsheh guā-tsē tsînn?"
-     }
+     "en": "How much is this?"
     },
     {
      "id": "p-siunn-kui3-liau2",
@@ -1343,7 +1244,6 @@
      "body": "Nobody translates MRT: `guá tsē` MRT is what people say. Mixing in English isn't a mistake, it's how Singapore Hokkien works."
     }
    ],
-   "taiwan": "Where is `tó-uī`, and a plane is `hue-lîng-ki`.",
    "words": [
     {
      "id": "x-to2-lo-h",
@@ -1450,12 +1350,7 @@
      "id": "p-li2-beh-khi3-to2-lo-h",
      "h": "你欲去佗落？",
      "t": "Lí beh khì tó-lo̍h?",
-     "en": "Where are you going?",
-     "tw": {
-      "id": "s5950-1-1",
-      "h": "恁欲去佗位？",
-      "t": "Lín beh khì tó-uī?"
-     }
+     "en": "Where are you going?"
     },
     {
      "id": "p-pian7-soo2-ti7-to2-lo-h",
@@ -1467,12 +1362,7 @@
      "id": "p-li2-khia7-ti7-to2-lo-h",
      "h": "你徛佇佗落？",
      "t": "Lí khiā tī tó-lo̍h?",
-     "en": "Where do you live?",
-     "tw": {
-      "id": "s2868-1-1",
-      "h": "你蹛佇佗位？",
-      "t": "Lí tuà tī tó-uī?"
-     }
+     "en": "Where do you live?"
     },
     {
      "id": "s10532-1-1",
@@ -1509,7 +1399,6 @@
      "body": "In Singapore `tshit-thô` is mostly what children do. Going on holiday is `tsia̍h-hong`, literally \"eat wind\"."
     }
    ],
-   "taiwan": "`tshit-thô` covers hanging out and travelling too, while `tsia̍h-hong` just means being out in the wind.",
    "words": [
     {
      "id": "w5790",
@@ -1616,12 +1505,7 @@
      "id": "p-mai3-siunn-uann3-tng2-lai5",
      "h": "莫傷晏轉來。",
      "t": "Mài siunn uànn tńg--lâi.",
-     "en": "Don't come home too late.",
-     "tw": {
-      "id": "s1060-1-1",
-      "h": "你毋通傷晏轉來。",
-      "t": "Lí m̄-thang siunn uànn tńg--lâi."
-     }
+     "en": "Don't come home too late."
     },
     {
      "id": "s6802-3-3",
@@ -1639,12 +1523,7 @@
      "id": "p-u7-ing5-lai5-gua2-tshu3-tse7",
      "h": "有閒來我厝坐。",
      "t": "Ū-îng lâi guá tshù tsē.",
-     "en": "Come over to my place when you're free.",
-     "tw": {
-      "id": "s2534-1-1",
-      "h": "有閒才閣來阮兜𨑨迌。",
-      "t": "Ū-îng tsiah-koh lâi guán tau tshit-thô."
-     }
+     "en": "Come over to my place when you're free."
     }
    ]
   },
@@ -1763,12 +1642,7 @@
      "id": "p-kiann-ji-t-tsin-jua-h",
      "h": "今仔日真熱。",
      "t": "Kiann-ji̍t tsin jua̍h.",
-     "en": "It's really hot today.",
-     "tw": {
-      "id": "s11204-1-1",
-      "h": "今仔日真熱。",
-      "t": "Kin-á-ji̍t tsin jua̍h."
-     }
+     "en": "It's really hot today."
     },
     {
      "id": "s7718-1-2",
@@ -1811,7 +1685,6 @@
      "body": "`ló-kun` comes from Malay dukun, a healer. The characters 老君 are also the name of a Taoist god whose temples once gave out prescriptions."
     }
    ],
-   "taiwan": "A doctor is `i-sing` and a hospital is `pēnn-īnn`. Younger Singaporeans will understand both.",
    "words": [
     {
      "id": "w12070",
@@ -1936,12 +1809,7 @@
      "id": "p-kin2-khi3-khuann3-lo2-kun",
      "h": "緊去看老君。",
      "t": "Kín khì khuànn ló-kun.",
-     "en": "Go and see a doctor, quickly.",
-     "tw": {
-      "id": "s5308-7-1",
-      "h": "緊去予醫生看。",
-      "t": "Kín khì hōo i-sing khuànn."
-     }
+     "en": "Go and see a doctor, quickly."
     },
     {
      "id": "s4729-1-1",
@@ -1966,7 +1834,6 @@
      "body": "`Guá ài lí` is \"I love you\". `Guá ài tsit ê` is \"I want this one\". In front of a verb it can also mean \"have to\"."
     }
    ],
-   "taiwan": "To like is `kah-ì`, and nervous is `kín-tiunn`.",
    "words": [
     {
      "id": "w13206",
@@ -2064,23 +1931,13 @@
      "id": "p-kiann-ji-t-tsin-thiam2",
      "h": "今仔日真忝。",
      "t": "Kiann-ji̍t tsin thiám.",
-     "en": "I'm worn out today.",
-     "tw": {
-      "id": "s3879-1-1",
-      "h": "今仔日做甲足忝的！",
-      "t": "Kin-á-ji̍t tsò kah tsiok thiám--ê!"
-     }
+     "en": "I'm worn out today."
     },
     {
      "id": "p-mai3-kan2-tsiong",
      "h": "莫緊張。",
      "t": "Mài kán-tsiong.",
-     "en": "Don't panic.",
-     "tw": {
-      "id": "s8635-1-1",
-      "h": "這無啥物啦，免緊張。",
-      "t": "Tse bô-siánn-mih--lah, bián kín-tiunn."
-     }
+     "en": "Don't panic."
     },
     {
      "id": "s4370-1-2",
@@ -2117,7 +1974,6 @@
      "body": "`îng` is free time. `bô-îng` is busy, and `ū-îng--bô?` asks if someone has a moment."
     }
    ],
-   "taiwan": "Going to work is `siōng-pan` and finishing is `hā-pan`.",
    "words": [
     {
      "id": "w12076",
@@ -2203,12 +2059,7 @@
      "id": "p-li2-tso3-sim2-mih-thau5-loo7",
      "h": "你做甚物頭路？",
      "t": "Lí tsò sím-mih thâu-lōo?",
-     "en": "What work do you do?",
-     "tw": {
-      "id": "s7897-2-1",
-      "h": "你是做佗一途的？",
-      "t": "Lí sī tsò tó tsi̍t tôo--ê?"
-     }
+     "en": "What work do you do?"
     },
     {
      "id": "p-gua2-mia5-tsai3-ai3-tso3-kang",
@@ -2257,7 +2108,6 @@
      "body": "`Ē-sái--bô?` is the original of \"can or not?\". Say yes with `ē-sái` and no with `buē-sái`. `--bô` at the end turns most statements into a question."
     }
    ],
-   "taiwan": "Taiwan often asks with `kám` before the verb, uses `ē-tàng` for \"able to\", and says `siánn-mih` for \"what\".",
    "words": [
     {
      "id": "w8563",
@@ -2275,11 +2125,6 @@
      "id": "x-bue7-cannot",
      "h": "袂",
      "t": "buē",
-     "tw": {
-      "id": "w6632",
-      "h": "袂",
-      "t": "bē"
-     },
      "en": "cannot; will not (buay)"
     },
     {
@@ -2346,11 +2191,6 @@
      "id": "x-tiang-si5",
      "h": "當時",
      "t": "tiang-sî",
-     "tw": {
-      "id": "w9755",
-      "h": "當時",
-      "t": "tang-sî"
-     },
      "en": "when"
     }
    ],
@@ -2371,34 +2211,19 @@
      "id": "p-gua2-mai3-khi3",
      "h": "我莫去。",
      "t": "Guá mài khì.",
-     "en": "I don't want to go.",
-     "tw": {
-      "id": "s7069-3-1",
-      "h": "我無欲去啦！",
-      "t": "Guá bô beh khì--lah!"
-     }
+     "en": "I don't want to go."
     },
     {
      "id": "p-gua2-m-tsai-iann2",
      "h": "我毋知影。",
      "t": "Guá m̄ tsai-iánn.",
-     "en": "I don't know.",
-     "tw": {
-      "id": "s3401-2-1",
-      "h": "阮毋知啦！",
-      "t": "Guán m̄ tsai--lah!"
-     }
+     "en": "I don't know."
     },
     {
      "id": "p-tse-si7-sim2-mih",
      "h": "這是甚物？",
      "t": "Tse sī sím-mih?",
-     "en": "What's this?",
-     "tw": {
-      "id": "s7068-1-1",
-      "h": "這是啥物件？",
-      "t": "Tse sī siánn mi̍h-kiānn?"
-     }
+     "en": "What's this?"
     },
     {
      "id": "s990-1-1",
@@ -2410,12 +2235,7 @@
      "id": "p-li2-tiang-si5-beh-tng2-lai5",
      "h": "你當時欲轉來？",
      "t": "Lí tiang-sî beh tńg--lâi?",
-     "en": "When are you coming back?",
-     "tw": {
-      "id": "s12630-1-1",
-      "h": "你當時欲轉來？",
-      "t": "Lí tang-sî beh tńg--lâi?"
-     }
+     "en": "When are you coming back?"
     }
    ]
   },
@@ -2434,7 +2254,6 @@
      "body": "Give the other person their due first: `Lí án-ne kóng ū-lí` (what you say makes sense), then your `m̄-koh` (but)."
     }
    ],
-   "taiwan": "These formal words are more common in Taiwan, where Hokkien is used on the news. In Singapore many speakers switch to English or Mandarin here.",
    "words": [
     {
      "id": "w22308",
@@ -2452,11 +2271,6 @@
      "id": "x-tang5-i3",
      "h": "同意",
      "t": "tâng-ì",
-     "tw": {
-      "id": "w2230",
-      "h": "同意",
-      "t": "tông-ì"
-     },
      "en": "to agree"
     },
     {
@@ -2481,11 +2295,6 @@
      "id": "x-kho2-lu7",
      "h": "考慮",
      "t": "khó-lū",
-     "tw": {
-      "id": "w2782",
-      "h": "考慮",
-      "t": "khó-lī"
-     },
      "en": "to consider"
     },
     {
@@ -2510,11 +2319,6 @@
      "id": "x-bun7-tue5",
      "h": "問題",
      "t": "būn-tuê",
-     "tw": {
-      "id": "w22102",
-      "h": "問題",
-      "t": "būn-tê"
-     },
      "en": "problem, question"
     },
     {
@@ -2547,12 +2351,7 @@
      "id": "p-li2-kam2-kak-an2-tsuann2",
      "h": "你感覺按怎？",
      "t": "Lí kám-kak án-tsuánn?",
-     "en": "What do you think?",
-     "tw": {
-      "id": "s2128-4-1",
-      "h": "在你的看法是按怎？",
-      "t": "Tsāi lí ê khuànn-huat sī án-tsuánn?"
-     }
+     "en": "What do you think?"
     },
     {
      "id": "s7627-1-1",
@@ -2564,34 +2363,19 @@
      "id": "p-li2-kong2-m-tio-h-liau2",
      "h": "你講毋著了。",
      "t": "Lí kóng m̄-tio̍h liáu.",
-     "en": "You've got that wrong.",
-     "tw": {
-      "id": "s7069-3-2",
-      "h": "毋著啦！",
-      "t": "M̄-tio̍h--lah!"
-     }
+     "en": "You've got that wrong."
     },
     {
      "id": "p-hoo7-gua2-siunn7-tsi-t-e7",
      "h": "予我想一下。",
      "t": "Hōo guá siūnn--tsi̍t-ē.",
-     "en": "Let me think about it.",
-     "tw": {
-      "id": "s564-4-1",
-      "h": "你予我考慮一下。",
-      "t": "Lí hōo guá khó-lī--tsi̍t-ē."
-     }
+     "en": "Let me think about it."
     },
     {
      "id": "p-lan2-ban7-ban7-kong2",
      "h": "咱慢慢講。",
      "t": "Lán bān-bān kóng.",
-     "en": "Let's talk it over calmly.",
-     "tw": {
-      "id": "s10519-1-1",
-      "h": "有話慢慢仔講。",
-      "t": "Ū uē bān-bān-á kóng."
-     }
+     "en": "Let's talk it over calmly."
     },
     {
      "id": "s1885-1-1",
@@ -2742,11 +2526,6 @@
      "h": "你叫甚物名？",
      "t": "Lí kiò sím-mih miâ?",
      "en": "What's your name?",
-     "tw": {
-      "id": "s1402-5-1",
-      "h": "你叫啥物名？",
-      "t": "Lí kiò siánn-mih miâ?"
-     },
      "who": 1
     },
     {
@@ -2762,11 +2541,6 @@
      "h": "你徛佇佗落？",
      "t": "Lí khiā tī tó-lo̍h?",
      "en": "Where do you live?",
-     "tw": {
-      "id": "s2868-1-1",
-      "h": "你蹛佇佗位？",
-      "t": "Lí tuà tī tó-uī?"
-     },
      "who": 1
     },
     {
@@ -2782,11 +2556,6 @@
      "h": "你做甚物頭路？",
      "t": "Lí tsò sím-mih thâu-lōo?",
      "en": "What work do you do?",
-     "tw": {
-      "id": "s7897-2-1",
-      "h": "你是做佗一途的？",
-      "t": "Lí sī tsò tó tsi̍t tôo--ê?"
-     },
      "who": 1
     },
     {
@@ -2874,11 +2643,6 @@
      "h": "愛啉咖啡抑是茶？",
      "t": "Ài lim ko-pi ia̍h-sī tê?",
      "en": "Do you want coffee or tea?",
-     "tw": {
-      "id": "s3236-1-1",
-      "h": "你欲啉咖啡抑是欲啉茶？",
-      "t": "Lí beh lim ka-pi ia̍h-sī beh lim tê?"
-     },
      "who": 1
     },
     {
@@ -2940,11 +2704,6 @@
      "h": "頭家，弓蕉一斤幾鐳？",
      "t": "Thâu-ke, king-tsio tsi̍t kin kuí-lui?",
      "en": "Boss, how much is a kati of bananas?",
-     "tw": {
-      "id": "s6998-1-1",
-      "h": "頭家，弓蕉一斤偌濟錢？",
-      "t": "Thâu-ke, king-tsio tsi̍t kin guā-tsē tsînn?"
-     },
      "who": 0
     },
     {
@@ -2966,11 +2725,6 @@
      "h": "袂使啦，真偏了。",
      "t": "Buē-sái--lah, tsin phinn liáu.",
      "en": "Cannot, it's cheap already.",
-     "tw": {
-      "id": "s1378-10-2",
-      "h": "真俗矣，莫閣出矣！",
-      "t": "Tsin sio̍k--ah, mài koh tshut--ah!"
-     },
      "who": 1
     },
     {
@@ -3011,11 +2765,6 @@
      "h": "你欲去佗落？",
      "t": "Lí beh khì tó-lo̍h?",
      "en": "Where are you going?",
-     "tw": {
-      "id": "s5950-1-1",
-      "h": "恁欲去佗位？",
-      "t": "Lín beh khì tó-uī?"
-     },
      "who": 1
     },
     {
@@ -3037,11 +2786,6 @@
      "h": "你當時欲轉來？",
      "t": "Lí tiang-sî beh tńg--lâi?",
      "en": "When are you coming back?",
-     "tw": {
-      "id": "s12630-1-1",
-      "h": "你當時欲轉來？",
-      "t": "Lí tang-sî beh tńg--lâi?"
-     },
      "who": 1
     },
     {
@@ -3057,11 +2801,6 @@
      "h": "莫傷晏轉來。",
      "t": "Mài siunn uànn tńg--lâi.",
      "en": "Don't come home too late.",
-     "tw": {
-      "id": "s1060-1-1",
-      "h": "你毋通傷晏轉來。",
-      "t": "Lí m̄-thang siunn uànn tńg--lâi."
-     },
      "who": 1
     }
    ]
@@ -3095,11 +2834,6 @@
      "h": "愛去看戲莫？",
      "t": "Ài khì khuànn-hì mài?",
      "en": "Want to go and see a film?",
-     "tw": {
-      "id": "s3538-2-1",
-      "h": "咱來去看電影好無？",
-      "t": "Lán lâi-khì khuànn tiān-iánn hó--bô?"
-     },
      "who": 0
     },
     {
@@ -3122,11 +2856,6 @@
      "h": "佇佗落？",
      "t": "Tī tó-lo̍h?",
      "en": "Where?",
-     "tw": {
-      "id": "s2860-2-2",
-      "h": "佇佗位？",
-      "t": "Tī tó-uī?"
-     },
      "who": 1
     },
     {
@@ -3153,11 +2882,6 @@
      "h": "請問，車頭佇佗落？",
      "t": "Tshiánn-mn̄g, tshia-thâu tī tó-lo̍h?",
      "en": "Excuse me, where's the station?",
-     "tw": {
-      "id": "s3505-1-1",
-      "h": "借問一下，我欲去車頭愛按佗位行？",
-      "t": "Tsioh-mn̄g--tsi̍t-ē, guá beh khì tshia-thâu ài àn tó-uī kiânn?"
-     },
      "who": 0
     },
     {
@@ -3186,11 +2910,6 @@
      "h": "感謝你。",
      "t": "Kám-siā--lí.",
      "en": "Thank you.",
-     "tw": {
-      "id": "s2415-1-1",
-      "h": "多謝你！",
-      "t": "To-siā--lí!"
-     },
      "who": 0
     },
     {
@@ -3245,11 +2964,6 @@
      "h": "緊去看老君。",
      "t": "Kín khì khuànn ló-kun.",
      "en": "Go and see a doctor, quickly.",
-     "tw": {
-      "id": "s5308-7-1",
-      "h": "緊去予醫生看。",
-      "t": "Kín khì hōo i-sing khuànn."
-     },
      "who": 0
     },
     {
@@ -3333,11 +3047,6 @@
      "h": "有閒閣來坐。",
      "t": "Ū-îng koh lâi tsē.",
      "en": "Come round again when you're free.",
-     "tw": {
-      "id": "s14362-1-1",
-      "h": "順行，有閒才閣來啦！",
-      "t": "Sūn-kiânn, ū-îng tsiah-koh lâi--lah!"
-     },
      "who": 0
     }
    ]
@@ -3386,11 +3095,6 @@
      "h": "有閒來我厝坐。",
      "t": "Ū-îng lâi guá tshù tsē.",
      "en": "Come over to my place when you're free.",
-     "tw": {
-      "id": "s2534-1-1",
-      "h": "有閒才閣來阮兜𨑨迌。",
-      "t": "Ū-îng tsiah-koh lâi guán tau tshit-thô."
-     },
      "who": 0
     },
     {
@@ -3438,11 +3142,6 @@
      "h": "歹勢啦，是我毋著。",
      "t": "Pháinn-sè--lah, sī guá m̄-tio̍h.",
      "en": "Sorry, I was in the wrong.",
-     "tw": {
-      "id": "s1826-1-1",
-      "h": "真失禮，這攏是我的毋著。",
-      "t": "Tsin sit-lé, tse lóng sī guá ê m̄-tio̍h."
-     },
      "who": 0
     },
     {
@@ -3457,11 +3156,6 @@
      "h": "我請你食飯，會使無？",
      "t": "Guá tshiánn lí tsia̍h-pn̄g, ē-sái--bô?",
      "en": "Dinner's on me, OK?",
-     "tw": {
-      "id": "s11380-4-2",
-      "h": "今仔日我請恁。",
-      "t": "Kin-á-ji̍t guá tshiánn--lín."
-     },
      "who": 0
     },
     {
@@ -3843,7 +3537,7 @@
      "en": "train"
     }
    ],
-   "note": "In Taiwan it goes to 1 instead, so the recording of the longer word sounds different."
+   "note": "Follow the line for the longer word. The recording has Taiwan's tones."
   },
   {
    "from": 3,
@@ -3899,7 +3593,7 @@
      "en": "boss"
     }
    ],
-   "note": "In most of Taiwan it goes to 7 instead, so the recording of the longer word sounds different."
+   "note": "Follow the line for the longer word. The recording has Taiwan's tones."
   },
   {
    "from": 7,
